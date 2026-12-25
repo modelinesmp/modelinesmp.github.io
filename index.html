@@ -43,6 +43,13 @@
     "https://www.youtube.com/@modelinescalp"
   ]
 }
+
+function openColumnPost(postId) {
+  switchTab('column');
+  if (typeof openPost === 'function') openPost(postId);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 </script>
 <script type="application/ld+json">
 {
@@ -1133,6 +1140,37 @@ footer {
   background: var(--ink);
   color: var(--bg);
 }
+.pillar-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin: 10px 0 12px;
+  display: block;
+  background: var(--surface);
+}
+.pillar-cap {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: -6px 0 10px;
+  line-height: 1.45;
+}
+.pillar-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--taupe-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+
 </style>
 </head>
 <body>
@@ -1200,22 +1238,31 @@ footer {
   </section>
 
   <section class="section">
-    <h2 class="sec-title">원래 내 머리처럼 보이는 기준</h2>
+    <h2 class="sec-title">오래 봐도 안심되는, 모드라인의 기준</h2>
     <div class="quote-grid">
       <div class="pillar">
         <div class="pillar-num">01</div>
-        <h3>자연스러운 밀도 설계</h3>
-        <p>비치는 방향과 기존 모발 굵기에 맞춰 톤과 간격을 단계적으로 설계합니다.</p>
+        <h3>직후보다 6개월, 1년 뒤가 기준입니다</h3>
+        <img class="pillar-img" src="images/col-224513291389/1.jpg" alt="시술 직후와 6개월 후 도트 비교 사진">
+        <div class="pillar-cap">동일 두피 시술 직후 · 6개월 후 도트 비교</div>
+        <p>당장 진해 보이는 결과보다, 시간이 지나도 점이 번지거나 푸르게 뜨지 않도록 수압·깊이·검정 톤을 두피 타입에 맞춰 단계적으로 설계합니다.</p>
+        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224513291389')">관련 칼럼 읽기 →</button>
       </div>
       <div class="pillar">
         <div class="pillar-num">02</div>
-        <h3>욕심 덜어낸 라인</h3>
-        <p>얼굴형과 잔머리 흐름에 어울리는 자연스러운 경계를 잡습니다.</p>
+        <h3>한 부위가 아니라 전체 균형을 봅니다</h3>
+        <img class="pillar-img" src="images/col-224421001923/9.jpg" alt="가르마 정수리 시술 전후 및 6개월 후 사진">
+        <div class="pillar-cap">가르마·정수리 시술 전 · 직후 · 6개월 후</div>
+        <p>가르마와 정수리 가마의 흐름, M자 라인의 잔머리와 앞으로의 변화까지 함께 계산해 경계 없이 자연스럽게 이어지는 범위만 제안합니다.</p>
+        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224421001923')">관련 칼럼 읽기 →</button>
       </div>
       <div class="pillar">
         <div class="pillar-num">03</div>
-        <h3>솔직한 사전 진단</h3>
-        <p>타샵 잔흔이나 민감 두피는 상태를 확인해 가능한 범위와 순서를 안내합니다.</p>
+        <h3>안 되는 건 안 된다고 먼저 말합니다</h3>
+        <img class="pillar-img" src="images/col-224513291389/4.jpg" alt="타샵 시술 8개월 후와 모드라인 재커버 6개월 후 비교 사진">
+        <div class="pillar-cap">타샵 8개월 경과 · 모드라인 재커버 6개월 후</div>
+        <p>당장의 시술보다 고객님의 이해가 먼저입니다. 상담만 받고 돌아가셔도 괜찮으며, 타샵 잔흔이나 무리한 범위는 가능한 한계까지 솔직하게 안내합니다.</p>
+        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224440225051')">관련 칼럼 읽기 →</button>
       </div>
     </div>
 
