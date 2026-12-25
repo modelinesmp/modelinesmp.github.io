@@ -1171,6 +1171,47 @@ footer {
   font-family: inherit;
 }
 
+
+/* Language Switcher */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 1px;
+}
+.lang-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 4px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+}
+.lang-btn.active {
+  background: #FFFFFF;
+  color: var(--taupe-deep);
+}
+@media (max-width: 400px) {
+  .brand-sub { display: none; }
+  .lang-btn { font-size: 10.5px; padding: 4px 6px; }
+  .nav-cta { font-size: 12px; padding: 6px 10px; }
+}
+
 </style>
 </head>
 <body>
@@ -1181,17 +1222,25 @@ footer {
       <span class="brand-mark">MODELINE</span>
       <span class="brand-sub">SMP</span>
     </div>
-    <a class="nav-cta" href="https://pf.kakao.com/_dRmtK">상담 문의</a>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="ko" onclick="setSiteLang('ko')">KO</button>
+        <button class="lang-btn" type="button" data-lang="en" onclick="setSiteLang('en')">EN</button>
+        <button class="lang-btn" type="button" data-lang="zh" onclick="setSiteLang('zh')">中文</button>
+        <button class="lang-btn" type="button" data-lang="ja" onclick="setSiteLang('ja')">日本語</button>
+      </div>
+      <a class="nav-cta" href="https://pf.kakao.com/_dRmtK" data-i18n="nav_cta">상담 문의</a>
+    </div>
   </div>
   <nav class="cat-nav" role="tablist" aria-label="카테고리 메뉴">
-    <button class="cat-tab active" role="tab" aria-selected="true" data-tab="home">홈</button>
-    <button class="cat-tab" role="tab" aria-selected="false" data-tab="services">시술 안내</button>
-    <button class="cat-tab" role="tab" aria-selected="false" data-tab="portfolio">시술 사례</button>
-    <button class="cat-tab" role="tab" aria-selected="false" data-tab="class">수강</button>
-    <button class="cat-tab" role="tab" aria-selected="false" data-tab="column">SMP칼럼</button>
-    <button class="cat-tab" role="tab" aria-selected="false" data-tab="reviews">리뷰</button>
-    <button class="cat-tab" role="tab" aria-selected="false" data-tab="faq">FAQ</button>
-    <button class="cat-tab" role="tab" aria-selected="false" data-tab="contact">오시는 길</button>
+    <button class="cat-tab active" role="tab" aria-selected="true" data-tab="home" data-i18n="tab_home">홈</button>
+    <button class="cat-tab" role="tab" aria-selected="false" data-tab="services" data-i18n="tab_services">시술 안내</button>
+    <button class="cat-tab" role="tab" aria-selected="false" data-tab="portfolio" data-i18n="tab_portfolio">시술 사례</button>
+    <button class="cat-tab" role="tab" aria-selected="false" data-tab="class" data-i18n="tab_class">수강</button>
+    <button class="cat-tab" role="tab" aria-selected="false" data-tab="column" data-i18n="tab_column">SMP칼럼</button>
+    <button class="cat-tab" role="tab" aria-selected="false" data-tab="reviews" data-i18n="tab_reviews">리뷰</button>
+    <button class="cat-tab" role="tab" aria-selected="false" data-tab="faq" data-i18n="tab_faq">FAQ</button>
+    <button class="cat-tab" role="tab" aria-selected="false" data-tab="contact" data-i18n="tab_contact">오시는 길</button>
   </nav>
 </div>
 
@@ -1201,68 +1250,62 @@ footer {
     <div class="hero-inner">
       <div>
         <div class="hero-word">MODELINE SCALP · SEOUL MAGOK</div>
-        <h1>티 나지 않게,<br>원래 내 머리처럼.</h1>
+        <h1 data-i18n-html="hero_title">티 나지 않게,<br>원래 내 머리처럼.</h1>
         <p style="margin-top:12px;font-size:15.5px;font-weight:500;color:#FFFFFF;line-height:1.58;">
-          현재뿐 아니라 장기적인 유지까지 생각하는 두피문신.<br>
-          디테일의 차이를 아시는 분들이 찾는 곳.
+          <span data-i18n-html="hero_sub">현재뿐 아니라 장기적인 유지까지 생각하는 두피문신.<br>디테일의 차이를 아시는 분들이 찾는 곳.</span>
         </p>
         <div class="hero-rule"></div>
         <p>
-          <strong>서울 두피문신</strong>·<strong>강서구두피문신</strong>·<strong>마곡 두피문신</strong>을
-          알아보시는 분들이 찾는 발산역·마곡역 도보 6분, 7년 이상 경력의
-          <strong>모드라인 두피SMP&amp;헤드스파</strong>입니다.
-          원장이 1:1로 두피 상태를 직접 진단해 가르마·정수리 밀도 보강, M자·헤어라인
-          디자인, 타샵 잔흔·흉터 커버업, 1:1 수강 과정을 진행하며, 무조건 시술을
-          권하기보다 현재 상태에서 자연스럽게 표현 가능한 범위부터 솔직하게 안내합니다.
+          <span data-i18n-html="hero_desc"><strong>서울 두피문신</strong>·<strong>강서구두피문신</strong>·<strong>마곡 두피문신</strong>을 알아보시는 분들이 찾는 발산역·마곡역 도보 6분, 7년 이상 경력의 <strong>모드라인 두피SMP&amp;헤드스파</strong>입니다. 원장이 1:1로 두피 상태를 직접 진단해 가르마·정수리 밀도 보강, M자·헤어라인 디자인, 타샵 잔흔·흉터 커버업, 1:1 수강 과정을 진행하며, 무조건 시술을 권하기보다 현재 상태에서 자연스럽게 표현 가능한 범위부터 솔직하게 안내합니다.</span>
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://pf.kakao.com/_dRmtK">카카오톡 1:1 상담</a>
-          <button class="btn btn-outline" type="button" data-tab-target="services">시술 안내 보기</button>
+          <a class="btn btn-primary" href="https://pf.kakao.com/_dRmtK" data-i18n="hero_btn1">카카오톡 1:1 상담</a>
+          <button class="btn btn-outline" type="button" data-tab-target="services" data-i18n="hero_btn2">시술 안내 보기</button>
         </div>
       </div>
       <div class="hero-metrics">
         <div>
-          <div class="metric-val">7년+</div>
-          <div class="metric-label">마곡 두피문신 전문</div>
+          <div class="metric-val" data-i18n="m1_v">7년+</div>
+          <div class="metric-label" data-i18n="m1_l">마곡 두피문신 전문</div>
         </div>
         <div>
           <div class="metric-val">1 : 1</div>
-          <div class="metric-label">원장 직접 진단·시술</div>
+          <div class="metric-label" data-i18n="m2_l">원장 직접 진단·시술</div>
         </div>
         <div>
-          <div class="metric-val">6분</div>
-          <div class="metric-label">발산역·마곡역 도보</div>
+          <div class="metric-val" data-i18n="m3_v">6분</div>
+          <div class="metric-label" data-i18n="m3_l">발산역·마곡역 도보</div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <h2 class="sec-title">오래 봐도 안심되는, 모드라인의 기준</h2>
+    <h2 class="sec-title" data-i18n="p_sec">오래 봐도 안심되는, 모드라인의 기준</h2>
     <div class="quote-grid">
       <div class="pillar">
         <div class="pillar-num">01</div>
-        <h3>직후보다 6개월, 1년 뒤가 기준입니다</h3>
+        <h3 data-i18n="p1_t">직후보다 6개월, 1년 뒤가 기준입니다</h3>
         <img class="pillar-img" src="images/col-224513291389/1.jpg" alt="시술 직후와 6개월 후 도트 비교 사진">
-        <div class="pillar-cap">동일 두피 시술 직후 · 6개월 후 도트 비교</div>
-        <p>당장 진해 보이는 결과보다, 시간이 지나도 점이 번지거나 푸르게 뜨지 않도록 수압·깊이·검정 톤을 두피 타입에 맞춰 단계적으로 설계합니다.</p>
-        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224513291389')">관련 칼럼 읽기 →</button>
+        <div class="pillar-cap" data-i18n="p1_c">동일 두피 시술 직후 · 6개월 후 도트 비교</div>
+        <p data-i18n="p1_d">당장 진해 보이는 결과보다, 시간이 지나도 점이 번지거나 푸르게 뜨지 않도록 수압·깊이·검정 톤을 두피 타입에 맞춰 단계적으로 설계합니다.</p>
+        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224513291389')" data-i18n="p_read">관련 칼럼 읽기 →</button>
       </div>
       <div class="pillar">
         <div class="pillar-num">02</div>
-        <h3>한 부위가 아니라 전체 균형을 봅니다</h3>
+        <h3 data-i18n="p2_t">한 부위가 아니라 전체 균형을 봅니다</h3>
         <img class="pillar-img" src="images/col-224421001923/9.jpg" alt="가르마 정수리 시술 전후 및 6개월 후 사진">
-        <div class="pillar-cap">가르마·정수리 시술 전 · 직후 · 6개월 후</div>
-        <p>가르마와 정수리 가마의 흐름, M자 라인의 잔머리와 앞으로의 변화까지 함께 계산해 경계 없이 자연스럽게 이어지는 범위만 제안합니다.</p>
-        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224421001923')">관련 칼럼 읽기 →</button>
+        <div class="pillar-cap" data-i18n="p2_c">가르마·정수리 시술 전 · 직후 · 6개월 후</div>
+        <p data-i18n="p2_d">가르마와 정수리 가마의 흐름, M자 라인의 잔머리와 앞으로의 변화까지 함께 계산해 경계 없이 자연스럽게 이어지는 범위만 제안합니다.</p>
+        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224421001923')" data-i18n="p_read">관련 칼럼 읽기 →</button>
       </div>
       <div class="pillar">
         <div class="pillar-num">03</div>
-        <h3>안 되는 건 안 된다고 먼저 말합니다</h3>
+        <h3 data-i18n="p3_t">안 되는 건 안 된다고 먼저 말합니다</h3>
         <img class="pillar-img" src="images/col-224513291389/4.jpg" alt="타샵 시술 8개월 후와 모드라인 재커버 6개월 후 비교 사진">
-        <div class="pillar-cap">타샵 8개월 경과 · 모드라인 재커버 6개월 후</div>
-        <p>당장의 시술보다 고객님의 이해가 먼저입니다. 상담만 받고 돌아가셔도 괜찮으며, 타샵 잔흔이나 무리한 범위는 가능한 한계까지 솔직하게 안내합니다.</p>
-        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224440225051')">관련 칼럼 읽기 →</button>
+        <div class="pillar-cap" data-i18n="p3_c">타샵 8개월 경과 · 모드라인 재커버 6개월 후</div>
+        <p data-i18n="p3_d">당장의 시술보다 고객님의 이해가 먼저입니다. 상담만 받고 돌아가셔도 괜찮으며, 타샵 잔흔이나 무리한 범위는 가능한 한계까지 솔직하게 안내합니다.</p>
+        <button class="pillar-link" type="button" onclick="openColumnPost('naver-224440225051')" data-i18n="p_read">관련 칼럼 읽기 →</button>
       </div>
     </div>
 
@@ -1277,70 +1320,70 @@ footer {
 <!-- 시술 안내 -->
 <section class="panel" id="panel-services" role="tabpanel">
   <div class="section">
-    <h2 class="sec-title">시술 안내</h2>
+    <h2 class="sec-title" data-i18n="sv_sec">시술 안내</h2>
     <p class="sec-lead">
-      부위와 두피 상태, 기존 잔흔 여부에 따라 권장 회차와 비용이 달라집니다.
+      <span data-i18n="sv_lead">부위와 두피 상태, 기존 잔흔 여부에 따라 권장 회차와 비용이 달라집니다.</span>
     </p>
     <div class="services-grid">
       <article class="service-card">
-        <div class="service-tag">밀도 보강</div>
-        <h3>가르마 · 정수리 SMP</h3>
-        <p>조명 아래 훤히 비치는 가르마와 정수리 톤을 자연스럽게 낮춰 풍성한 인상을 만듭니다.</p>
+        <div class="service-tag" data-i18n="sv1_tag">밀도 보강</div>
+        <h3 data-i18n="sv1_t">가르마 · 정수리 SMP</h3>
+        <p data-i18n="sv1_d">조명 아래 훤히 비치는 가르마와 정수리 톤을 자연스럽게 낮춰 풍성한 인상을 만듭니다.</p>
         <div class="service-foot">
-          <span>상담 후 면적 기준 안내</span>
-          <strong><a href="https://pf.kakao.com/_dRmtK">문의 →</a></strong>
+          <span data-i18n="sv_price">상담 후 면적 기준 안내</span>
+          <strong><a href="https://pf.kakao.com/_dRmtK" data-i18n="sv_inquire">문의 →</a></strong>
         </div>
       </article>
       <article class="service-card">
-        <div class="service-tag">라인 디자인</div>
-        <h3>M자 · 헤어라인 SMP</h3>
-        <p>남성·여성 이마 라인의 빈 부분을 잔머리 결과 연결해 자연스러운 윤곽을 완성합니다.</p>
+        <div class="service-tag" data-i18n="sv2_tag">라인 디자인</div>
+        <h3 data-i18n="sv2_t">M자 · 헤어라인 SMP</h3>
+        <p data-i18n="sv2_d">남성·여성 이마 라인의 빈 부분을 잔머리 결과 연결해 자연스러운 윤곽을 완성합니다.</p>
         <div class="service-foot">
-          <span>상담 후 면적 기준 안내</span>
-          <strong><a href="https://pf.kakao.com/_dRmtK">문의 →</a></strong>
+          <span data-i18n="sv_price">상담 후 면적 기준 안내</span>
+          <strong><a href="https://pf.kakao.com/_dRmtK" data-i18n="sv_inquire">문의 →</a></strong>
         </div>
       </article>
       <article class="service-card">
-        <div class="service-tag">보완 시술</div>
-        <h3>타샵 잔흔 · 흉터 커버업</h3>
-        <p>푸르게 뜨거나 번진 기존 시술 부위, 모발이식 절개 흉터를 상태 진단 후 단계적으로 보완합니다.</p>
+        <div class="service-tag" data-i18n="sv3_tag">보완 시술</div>
+        <h3 data-i18n="sv3_t">타샵 잔흔 · 흉터 커버업</h3>
+        <p data-i18n="sv3_d">푸르게 뜨거나 번진 기존 시술 부위, 모발이식 절개 흉터를 상태 진단 후 단계적으로 보완합니다.</p>
         <div class="service-foot">
-          <span>사진 상담 먼저 가능</span>
-          <strong><a href="https://pf.kakao.com/_dRmtK">문의 →</a></strong>
+          <span data-i18n="sv3_price">사진 상담 먼저 가능</span>
+          <strong><a href="https://pf.kakao.com/_dRmtK" data-i18n="sv_inquire">문의 →</a></strong>
         </div>
       </article>
       <article class="service-card">
-        <div class="service-tag">교육 · 수강</div>
-        <h3>SMP 1:1 수강 과정</h3>
-        <p>이론과 도트 컨트롤, 밀도 설계, 실제 상담 노하우까지 현장 중심으로 깊이 있게 교육합니다.</p>
+        <div class="service-tag" data-i18n="sv4_tag">교육 · 수강</div>
+        <h3 data-i18n="sv4_t">SMP 1:1 수강 과정</h3>
+        <p data-i18n="sv4_d">이론과 도트 컨트롤, 밀도 설계, 실제 상담 노하우까지 현장 중심으로 깊이 있게 교육합니다.</p>
         <div class="service-foot">
-          <span>상시 개별 상담</span>
-          <strong><a href="#class" data-tab-target="class" onclick="event.preventDefault();activateTab('class');">자세히 →</a></strong>
+          <span data-i18n="sv4_price">상시 개별 상담</span>
+          <strong><a href="#class" data-tab-target="class" onclick="event.preventDefault();activateTab('class');" data-i18n="sv_more">자세히 →</a></strong>
         </div>
       </article>
     </div>
 
-    <div class="steps-title">진행 과정</div>
+    <div class="steps-title" data-i18n="proc_t">진행 과정</div>
     <div class="steps">
       <div class="step">
         <div class="step-no">01</div>
-        <h4>1:1 두피 진단</h4>
-        <p>모발 굵기·비침 범위 확인</p>
+        <h4 data-i18n="st1_t">1:1 두피 진단</h4>
+        <p data-i18n="st1_d">모발 굵기·비침 범위 확인</p>
       </div>
       <div class="step">
         <div class="step-no">02</div>
-        <h4>디자인 · 톤 설계</h4>
-        <p>얼굴형·스타일 맞춤 설계</p>
+        <h4 data-i18n="st2_t">디자인 · 톤 설계</h4>
+        <p data-i18n="st2_d">얼굴형·스타일 맞춤 설계</p>
       </div>
       <div class="step">
         <div class="step-no">03</div>
-        <h4>단계적 시술</h4>
-        <p>회차별 자연스러운 밀도</p>
+        <h4 data-i18n="st3_t">단계적 시술</h4>
+        <p data-i18n="st3_d">회차별 자연스러운 밀도</p>
       </div>
       <div class="step">
         <div class="step-no">04</div>
-        <h4>사후 · 유지 안내</h4>
-        <p>주의사항·장기 관리법</p>
+        <h4 data-i18n="st4_t">사후 · 유지 안내</h4>
+        <p data-i18n="st4_d">주의사항·장기 관리법</p>
       </div>
     </div>
   </div>
@@ -1349,18 +1392,18 @@ footer {
 <!-- 시술 사례 -->
 <section class="panel" id="panel-portfolio" role="tabpanel">
   <div class="section">
-    <h2 class="sec-title">시술 사례</h2>
+    <h2 class="sec-title" data-i18n="pf_sec">시술 사례</h2>
     <p class="sec-lead">
-      더 많은 포트폴리오는 아래에서 확인하세요.
+      <span data-i18n="pf_lead">더 많은 포트폴리오는 아래에서 확인하세요.</span>
     </p>
     <div style="margin-top:16px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
       <a class="channel-btn primary" href="https://www.instagram.com/modeline_scalp">
-        <span>인스타그램 @modeline_scalp</span>
-        <span>열기 →</span>
+        <span data-i18n="pf_ig">인스타그램 @modeline_scalp</span>
+        <span data-i18n="open_arrow">열기 →</span>
       </a>
       <a class="channel-btn" href="https://www.youtube.com/@modelinescalp">
-        <span>유튜브 @modelinescalp</span>
-        <span>열기 →</span>
+        <span data-i18n="pf_yt">유튜브 @modelinescalp</span>
+        <span data-i18n="open_arrow">열기 →</span>
       </a>
     </div>
     <div class="gallery">
@@ -1383,45 +1426,44 @@ footer {
 <!-- 수강 -->
 <section class="panel" id="panel-class" role="tabpanel">
   <div class="section">
-    <h2 class="sec-title">모드라인 SMP 1:1 수강 과정</h2>
+    <h2 class="sec-title" data-i18n="cl_sec">모드라인 SMP 1:1 수강 과정</h2>
     <p class="sec-lead">
-      7년 이상 서울 마곡 현장을 직접 운영해 온 원장이 이론부터 실전 밀도 설계, 고객 상담까지
-      소수 정예 1:1로 지도합니다. (피부미용교육 정식 등록)
+      <span data-i18n="cl_lead">7년 이상 서울 마곡 현장을 직접 운영해 온 원장이 이론부터 실전 밀도 설계, 고객 상담까지 소수 정예 1:1로 지도합니다. (피부미용교육 정식 등록)</span>
     </p>
 
     <div class="services-grid">
       <article class="service-card">
         <div class="service-tag">STEP 01 · 기초</div>
-        <h3>두피·피부 이해 및 SMP 원리</h3>
-        <p>두피 타입·모류·색 변화의 원리와 안전한 위생 기준, 기기·니들·색소 선택법의 기초를 정확히 잡습니다.</p>
+        <h3 data-i18n="cl1_t">두피·피부 이해 및 SMP 원리</h3>
+        <p data-i18n="cl1_d">두피 타입·모류·색 변화의 원리와 안전한 위생 기준, 기기·니들·색소 선택법의 기초를 정확히 잡습니다.</p>
       </article>
       <article class="service-card">
         <div class="service-tag">STEP 02 · 테크닉</div>
-        <h3>도트 컨트롤 · 톤 밸런스</h3>
-        <p>번짐과 변색을 줄이는 수압·깊이·각도 조절과 균일하지 않게 자연스러운 패턴 표현을 집중 연습합니다.</p>
+        <h3 data-i18n="cl2_t">도트 컨트롤 · 톤 밸런스</h3>
+        <p data-i18n="cl2_d">번짐과 변색을 줄이는 수압·깊이·각도 조절과 균일하지 않게 자연스러운 패턴 표현을 집중 연습합니다.</p>
       </article>
       <article class="service-card">
         <div class="service-tag">STEP 03 · 설계</div>
-        <h3>부위별 디자인 · 잔흔 보완</h3>
-        <p>가르마·정수리·M자·헤어라인 맞춤 설계와 타샵 잔흔·흉터 커버 시 판단 기준을 실제 사례로 익힙니다.</p>
+        <h3 data-i18n="cl3_t">부위별 디자인 · 잔흔 보완</h3>
+        <p data-i18n="cl3_d">가르마·정수리·M자·헤어라인 맞춤 설계와 타샵 잔흔·흉터 커버 시 판단 기준을 실제 사례로 익힙니다.</p>
       </article>
       <article class="service-card">
         <div class="service-tag">STEP 04 · 실전</div>
-        <h3>상담 · 장기 유지 관리 노하우</h3>
-        <p>사전 진단, 회차 계획, 리터치·사후 관리 안내 등 오래 가는 샵 운영과 실전 상담 흐름을 함께 정리합니다.</p>
+        <h3 data-i18n="cl4_t">상담 · 장기 유지 관리 노하우</h3>
+        <p data-i18n="cl4_d">사전 진단, 회차 계획, 리터치·사후 관리 안내 등 오래 가는 샵 운영과 실전 상담 흐름을 함께 정리합니다.</p>
       </article>
     </div>
 
     <div class="rev-cta" style="margin-top:24px;">
       <a class="channel-btn primary" href="https://pf.kakao.com/_dRmtK">
-        <span>카카오톡 ‘(수강) 온라인 상담’ 문의하기</span>
-        <span>열기 →</span>
+        <span data-i18n="cl_cta1">카카오톡 ‘(수강) 온라인 상담’ 문의하기</span>
+        <span data-i18n="open_arrow">열기 →</span>
       </a>
       <a class="channel-btn" href="tel:01041258868">
-        <span>전화 수강 문의 · 010-4125-8868</span>
-        <span>연결 →</span>
+        <span data-i18n="cl_cta2">전화 수강 문의 · 010-4125-8868</span>
+        <span data-i18n="call_arrow">연결 →</span>
       </a>
-      <span class="rev-meta">※ 수강료·일정·세부 커리큘럼은 개별 상담 시 안내드립니다.</span>
+      <span class="rev-meta" data-i18n="cl_note">※ 수강료·일정·세부 커리큘럼은 개별 상담 시 안내드립니다.</span>
     </div>
   </div>
 </section>
@@ -1432,12 +1474,12 @@ footer {
     <div id="col-list-view">
       <div class="col-head">
         <div>
-          <h2 class="sec-title">SMP칼럼</h2>
+          <h2 class="sec-title" data-i18n="col_sec">SMP칼럼</h2>
           <p class="sec-lead" style="margin-top:6px;">
-            서울 마곡 현장에서 직접 겪은 두피문신 기준과 관리 이야기를 담습니다.
+            <span data-i18n="col_lead">서울 마곡 현장에서 직접 겪은 두피문신 기준과 관리 이야기를 담습니다.</span>
           </p>
         </div>
-        <button class="col-write-btn" type="button" id="col-open-write">+ 글 쓰기</button>
+        <button class="col-write-btn" type="button" id="col-open-write" data-i18n="col_write">+ 글 쓰기</button>
       </div>
       <div class="col-filters" id="col-filters"></div>
       <div class="col-list" id="col-list"></div>
@@ -1483,23 +1525,23 @@ footer {
 <!-- 리뷰 -->
 <section class="panel" id="panel-reviews" role="tabpanel">
   <div class="section">
-    <h2 class="sec-title">네이버 플레이스 방문자 리뷰</h2>
+    <h2 class="sec-title" data-i18n="rv_sec">네이버 플레이스 방문자 리뷰</h2>
     <p class="sec-lead">
-      ‘두피문신 잘하는 곳 모드라인 SMP’ 실제 방문 고객님들이 남겨 주신 후기입니다. (2026-12-25 기준)
+      <span data-i18n="rv_lead">‘두피문신 잘하는 곳 모드라인 SMP’ 실제 방문 고객님들이 남겨 주신 후기입니다. (2026-12-25 기준)</span>
     </p>
 
     <div class="review-summary">
       <div class="rev-score-box">
         <div class="rev-score">5.0</div>
         <div class="rev-stars">★★★★★</div>
-        <div class="rev-meta">네이버 플레이스 리뷰 157건 · 평점 56개(51명)</div>
+        <div class="rev-meta" data-i18n="rv_meta">네이버 플레이스 리뷰 157건 · 평점 56개(51명)</div>
       </div>
       <div class="kw-list">
-        <div class="kw-row"><span>관리 효과가 좋아요</span><span>50명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:98%"></div></div></div>
-        <div class="kw-row"><span>맞춤 케어를 잘해줘요</span><span>47명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:92%"></div></div></div>
-        <div class="kw-row"><span>시술이 꼼꼼해요</span><span>45명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:88%"></div></div></div>
-        <div class="kw-row"><span>친절해요</span><span>37명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:73%"></div></div></div>
-        <div class="kw-row"><span>고급스러워요</span><span>31명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:61%"></div></div></div>
+        <div class="kw-row"><span data-i18n="kw1">관리 효과가 좋아요</span><span>50명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:98%"></div></div></div>
+        <div class="kw-row"><span data-i18n="kw2">맞춤 케어를 잘해줘요</span><span>47명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:92%"></div></div></div>
+        <div class="kw-row"><span data-i18n="kw3">시술이 꼼꼼해요</span><span>45명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:88%"></div></div></div>
+        <div class="kw-row"><span data-i18n="kw4">친절해요</span><span>37명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:73%"></div></div></div>
+        <div class="kw-row"><span data-i18n="kw5">고급스러워요</span><span>31명</span><div class="kw-bar-wrap"><div class="kw-bar" style="width:61%"></div></div></div>
       </div>
     </div>
 
@@ -1532,8 +1574,8 @@ footer {
 
     <div class="rev-cta">
       <a class="channel-btn primary" href="https://m.place.naver.com/place/2057948165/review/visitor">
-        <span>네이버 플레이스 전체 리뷰 157건 보기</span>
-        <span>열기 →</span>
+        <span data-i18n="rv_all">네이버 플레이스 전체 리뷰 157건 보기</span>
+        <span data-i18n="open_arrow">열기 →</span>
       </a>
       <span class="rev-meta">※ 네이버 정책상 외부 페이지 내 실시간 임베드가 제한돼, 대표 후기 발췌 후 전체 보기로 연결했습니다.</span>
     </div>
@@ -1543,48 +1585,48 @@ footer {
 <!-- FAQ -->
 <section class="panel" id="panel-faq" role="tabpanel">
   <div class="section">
-    <h2 class="sec-title">자주 묻는 질문</h2>
-    <p class="sec-lead">모드라인 SMP칼럼에 담긴 실제 상담·시술 기준을 바탕으로 정리했습니다.</p>
+    <h2 class="sec-title" data-i18n="fq_sec">자주 묻는 질문</h2>
+    <p class="sec-lead" data-i18n="fq_lead">모드라인 SMP칼럼에 담긴 실제 상담·시술 기준을 바탕으로 정리했습니다.</p>
     <div class="faq-list">
       <details class="faq-item" open>
-        <summary>가격은 왜 상담이나 사진 확인 후 안내하나요?</summary>
-        <div class="faq-body">정수리나 가르마처럼 같은 고민이라도 두피가 비치는 면적, 기존 모발 밀도, 잔흔 유무에 따라 필요한 작업 범위와 회차가 크게 달라집니다. 방문상담이 부담스러우시면 밝은 조명 아래 촬영한 사진으로 대략적인 비용과 진행 방향부터 먼저 안내받으실 수 있습니다.</div>
+        <summary data-i18n="fq1_q">가격은 왜 상담이나 사진 확인 후 안내하나요?</summary>
+        <div class="faq-body" data-i18n="fq1_a">정수리나 가르마처럼 같은 고민이라도 두피가 비치는 면적, 기존 모발 밀도, 잔흔 유무에 따라 필요한 작업 범위와 회차가 크게 달라집니다. 방문상담이 부담스러우시면 밝은 조명 아래 촬영한 사진으로 대략적인 비용과 진행 방향부터 먼저 안내받으실 수 있습니다.</div>
       </details>
       <details class="faq-item">
-        <summary>상담만 받고 시술을 결정하지 않아도 괜찮나요?</summary>
-        <div class="faq-body">네, 전혀 부담 갖지 않으셔도 됩니다. 모드라인은 상담을 받으셨다고 해서 무조건 시술을 권하거나 강요하지 않습니다. 현재 두피 상태에서 가능한 부분과 한계를 솔직하게 듣고 충분히 고민하신 뒤 결정하셔도 괜찮습니다.</div>
+        <summary data-i18n="fq2_q">상담만 받고 시술을 결정하지 않아도 괜찮나요?</summary>
+        <div class="faq-body" data-i18n="fq2_a">네, 전혀 부담 갖지 않으셔도 됩니다. 모드라인은 상담을 받으셨다고 해서 무조건 시술을 권하거나 강요하지 않습니다. 현재 두피 상태에서 가능한 부분과 한계를 솔직하게 듣고 충분히 고민하신 뒤 결정하셔도 괜찮습니다.</div>
       </details>
       <details class="faq-item">
-        <summary>가르마 두피문신과 정수리 두피문신, 한 부위만 하면 안 되나요?</summary>
-        <div class="faq-body">모든 경우에 함께 해야 하는 것은 아니지만, 가르마에서 정수리(뒷가마)까지 두피 노출이 이어져 있다면 한 부위만 채웠을 때 주변부와 밀도 차이가 도드라져 보일 수 있습니다. 가르마 시작점, 모발 밀도, 가마의 방향을 함께 보고 자연스럽게 연결되는 범위를 정하는 것이 중요합니다.</div>
+        <summary data-i18n="fq3_q">가르마 두피문신과 정수리 두피문신, 한 부위만 하면 안 되나요?</summary>
+        <div class="faq-body" data-i18n="fq3_a">모든 경우에 함께 해야 하는 것은 아니지만, 가르마에서 정수리(뒷가마)까지 두피 노출이 이어져 있다면 한 부위만 채웠을 때 주변부와 밀도 차이가 도드라져 보일 수 있습니다. 가르마 시작점, 모발 밀도, 가마의 방향을 함께 보고 자연스럽게 연결되는 범위를 정하는 것이 중요합니다.</div>
       </details>
       <details class="faq-item">
-        <summary>두피문신 번짐·점 커짐·변색은 왜 생기나요?</summary>
-        <div class="faq-body">처음부터 도트 크기가 크거나 간격이 지나치게 좁은 경우, 잘못된 수압과 주입 깊이, 피부 반응, 시간에 따른 색소 변화 등이 복합적으로 작용할 수 있습니다. 겉모습만으로 단정하기 어렵기 때문에 번짐이나 변색이 느껴진다면 바로 덮기보다 현재 남아 있는 색과 경계 상태부터 확인해야 합니다.</div>
+        <summary data-i18n="fq4_q">두피문신 번짐·점 커짐·변색은 왜 생기나요?</summary>
+        <div class="faq-body" data-i18n="fq4_a">처음부터 도트 크기가 크거나 간격이 지나치게 좁은 경우, 잘못된 수압과 주입 깊이, 피부 반응, 시간에 따른 색소 변화 등이 복합적으로 작용할 수 있습니다. 겉모습만으로 단정하기 어렵기 때문에 번짐이나 변색이 느껴진다면 바로 덮기보다 현재 남아 있는 색과 경계 상태부터 확인해야 합니다.</div>
       </details>
       <details class="faq-item">
-        <summary>예전에 다른 곳에서 받은 잔흔이 있는데 바로 덮어도 되나요?</summary>
-        <div class="faq-body">이미 색소가 남아 있는 곳에 무작정 도트를 덧입히면 더 어두워지거나 기존 잔흔과 새 표현이 겹쳐 어색해질 수 있습니다. 기존 도트 크기와 경계, 잔흔 색감 분포, 남은 모발 밀도를 먼저 살펴 재커버가 적합한지 아니면 제거·안정화 후 진행하는 것이 나을지 판단합니다.</div>
+        <summary data-i18n="fq5_q">예전에 다른 곳에서 받은 잔흔이 있는데 바로 덮어도 되나요?</summary>
+        <div class="faq-body" data-i18n="fq5_a">이미 색소가 남아 있는 곳에 무작정 도트를 덧입히면 더 어두워지거나 기존 잔흔과 새 표현이 겹쳐 어색해질 수 있습니다. 기존 도트 크기와 경계, 잔흔 색감 분포, 남은 모발 밀도를 먼저 살펴 재커버가 적합한지 아니면 제거·안정화 후 진행하는 것이 나을지 판단합니다.</div>
       </details>
       <details class="faq-item">
-        <summary>남자 헤어라인, 저렴한 두피페인팅과 두피문신은 무엇이 다른가요?</summary>
-        <div class="faq-body">단순히 빈 공간을 어둡게 만드는 것과 기존 모발과 자연스럽게 연결하는 것은 다릅니다. 헤어라인은 앞쪽은 자연스럽고 성기게, 중간은 밀도 있게, 기존 모발과 만나는 부분은 충분히 섞이도록 단계적으로 표현해야 하며 앞으로 탈모가 진행될 가능성과 수정 가능성까지 함께 고려해야 합니다.</div>
+        <summary data-i18n="fq6_q">남자 헤어라인, 저렴한 두피페인팅과 두피문신은 무엇이 다른가요?</summary>
+        <div class="faq-body" data-i18n="fq6_a">단순히 빈 공간을 어둡게 만드는 것과 기존 모발과 자연스럽게 연결하는 것은 다릅니다. 헤어라인은 앞쪽은 자연스럽고 성기게, 중간은 밀도 있게, 기존 모발과 만나는 부분은 충분히 섞이도록 단계적으로 표현해야 하며 앞으로 탈모가 진행될 가능성과 수정 가능성까지 함께 고려해야 합니다.</div>
       </details>
       <details class="faq-item">
-        <summary>두피문신 색소에 왜 갈색 대신 검정 계열을 쓰나요?</summary>
-        <div class="faq-body">모발의 어두운 톤과 피부 속 멜라닌 반응, 시간이 지난 뒤 색의 유지 양상을 고려해야 하기 때문입니다. 갈색 계열은 시간이 지나며 원치 않는 색감으로 변할 수 있어, 검은 톤을 피부와 기존 모발 밀도에 맞춰 농도·간격으로 조절하는 것이 장기적으로 안정적입니다.</div>
+        <summary data-i18n="fq7_q">두피문신 색소에 왜 갈색 대신 검정 계열을 쓰나요?</summary>
+        <div class="faq-body" data-i18n="fq7_a">모발의 어두운 톤과 피부 속 멜라닌 반응, 시간이 지난 뒤 색의 유지 양상을 고려해야 하기 때문입니다. 갈색 계열은 시간이 지나며 원치 않는 색감으로 변할 수 있어, 검은 톤을 피부와 기존 모발 밀도에 맞춰 농도·간격으로 조절하는 것이 장기적으로 안정적입니다.</div>
       </details>
       <details class="faq-item">
-        <summary>6개월 뒤 보완 작업이나 재시술은 왜 필요한가요?</summary>
-        <div class="faq-body">피부 재생 과정과 일상 환경(자외선, 땀, 유분, 두피 컨디션 등)에 따라 도트의 발색과 선명도가 조금씩 달라질 수 있기 때문입니다. 직후 모습보다 시간이 지난 뒤 자리 잡은 도트 상태를 보고 필요한 부분만 섬세하게 보완하는 것이 오래 자연스럽게 유지하는 핵심입니다.</div>
+        <summary data-i18n="fq8_q">6개월 뒤 보완 작업이나 재시술은 왜 필요한가요?</summary>
+        <div class="faq-body" data-i18n="fq8_a">피부 재생 과정과 일상 환경(자외선, 땀, 유분, 두피 컨디션 등)에 따라 도트의 발색과 선명도가 조금씩 달라질 수 있기 때문입니다. 직후 모습보다 시간이 지난 뒤 자리 잡은 도트 상태를 보고 필요한 부분만 섬세하게 보완하는 것이 오래 자연스럽게 유지하는 핵심입니다.</div>
       </details>
       <details class="faq-item">
-        <summary>모발이식과 두피문신 중 어떤 게 맞을까요? 흉터 커버도 되나요?</summary>
-        <div class="faq-body">모발이식은 실제 모발을 옮겨 심는 방법이고, 두피문신(SMP)은 모발 사이로 비치는 두피 대비를 줄여 시각적으로 밀도를 보완하는 방법입니다. 두 가지 중 현재 상태와 목표에 맞는 방식을 선택하거나 함께 보완할 수 있으며, 모발이식 절개 흉터 등 흉터 부위 역시 피부 상태를 확인한 뒤 자연스럽게 커버할 수 있습니다.</div>
+        <summary data-i18n="fq9_q">모발이식과 두피문신 중 어떤 게 맞을까요? 흉터 커버도 되나요?</summary>
+        <div class="faq-body" data-i18n="fq9_a">모발이식은 실제 모발을 옮겨 심는 방법이고, 두피문신(SMP)은 모발 사이로 비치는 두피 대비를 줄여 시각적으로 밀도를 보완하는 방법입니다. 두 가지 중 현재 상태와 목표에 맞는 방식을 선택하거나 함께 보완할 수 있으며, 모발이식 절개 흉터 등 흉터 부위 역시 피부 상태를 확인한 뒤 자연스럽게 커버할 수 있습니다.</div>
       </details>
       <details class="faq-item">
-        <summary>흰머리가 있어도 어색하지 않을까요? 유지 기간과 관리는 어떻게 하나요?</summary>
-        <div class="faq-body">흰머리가 섞여 있어도 두피와 모발 사이의 대비를 낮추는 방향으로 농도와 간격을 조절하면 부담스럽지 않게 자연스러운 연출이 가능합니다. 유지 기간을 늘리려면 시술 후 초기 안내 기간 동안 강한 자극·자외선 노출·과도한 열과 세정을 피하고 두피 컨디션을 안정적으로 관리해 주시는 것이 좋습니다.</div>
+        <summary data-i18n="fq10_q">흰머리가 있어도 어색하지 않을까요? 유지 기간과 관리는 어떻게 하나요?</summary>
+        <div class="faq-body" data-i18n="fq10_a">흰머리가 섞여 있어도 두피와 모발 사이의 대비를 낮추는 방향으로 농도와 간격을 조절하면 부담스럽지 않게 자연스러운 연출이 가능합니다. 유지 기간을 늘리려면 시술 후 초기 안내 기간 동안 강한 자극·자외선 노출·과도한 열과 세정을 피하고 두피 컨디션을 안정적으로 관리해 주시는 것이 좋습니다.</div>
       </details>
     </div>
   </div>
@@ -1593,41 +1635,41 @@ footer {
 <!-- 오시는 길 -->
 <section class="panel" id="panel-contact" role="tabpanel">
   <div class="section">
-    <h2 class="sec-title">오시는 길 · 상담 안내</h2>
+    <h2 class="sec-title" data-i18n="ct_sec">오시는 길 · 상담 안내</h2>
     <p class="sec-lead">
-      100% 예약제로 운영합니다. 카카오톡 채널로 시술·수강 상담을 가장 빠르게 도와드립니다.
+      <span data-i18n="ct_lead">100% 예약제로 운영합니다. 카카오톡 채널로 시술·수강 상담을 가장 빠르게 도와드립니다.</span>
     </p>
     <div class="contact-grid">
       <div class="info-list">
         <div class="info-row">
-          <div class="info-label">상호</div>
-          <div>모드라인 두피SMP&amp;헤드스파</div>
+          <div class="info-label" data-i18n="ct_name_l">상호</div>
+          <div data-i18n="ct_name_v">모드라인 두피SMP&amp;헤드스파</div>
         </div>
         <div class="info-row">
-          <div class="info-label">주소</div>
-          <div>서울특별시 강서구 마곡중앙6로 65, 지투프라자 501호<br>(발산역 · 마곡역 도보 6분)</div>
+          <div class="info-label" data-i18n="ct_addr_l">주소</div>
+          <div data-i18n-html="ct_addr_v">서울특별시 강서구 마곡중앙6로 65, 지투프라자 501호<br>(발산역 · 마곡역 도보 6분)</div>
         </div>
         <div class="info-row">
-          <div class="info-label">영업시간</div>
-          <div>매일 10:00 – 24:00 (예약제)</div>
+          <div class="info-label" data-i18n="ct_hour_l">영업시간</div>
+          <div data-i18n="ct_hour_v">매일 10:00 – 24:00 (예약제)</div>
         </div>
         <div class="info-row">
-          <div class="info-label">전화</div>
+          <div class="info-label" data-i18n="ct_tel_l">전화</div>
           <div><a href="tel:01041258868" style="text-decoration:underline;">010-4125-8868</a></div>
         </div>
         <div class="info-row">
-          <div class="info-label">편의</div>
-          <div>무료 주차 가능 · 반려동물 동반 가능</div>
+          <div class="info-label" data-i18n="ct_amen_l">편의</div>
+          <div data-i18n="ct_amen_v">무료 주차 가능 · 반려동물 동반 가능</div>
         </div>
       </div>
       <div class="channel-stack">
         <a class="channel-btn primary" href="https://pf.kakao.com/_dRmtK">
-          <span>카카오톡 채널 1:1 상담</span>
-          <span>열기 →</span>
+          <span data-i18n="ct_ch1">카카오톡 채널 1:1 상담</span>
+          <span data-i18n="open_arrow">열기 →</span>
         </a>
         <a class="channel-btn" href="https://m.place.naver.com/place/2057948165/home">
-          <span>네이버 플레이스 · 지도</span>
-          <span>열기 →</span>
+          <span data-i18n="ct_ch2">네이버 플레이스 · 지도</span>
+          <span data-i18n="open_arrow">열기 →</span>
         </a>
         <a class="channel-btn" href="https://www.instagram.com/modeline_scalp">
           <span>인스타그램 @modeline_scalp</span>
@@ -1647,8 +1689,8 @@ footer {
 </footer>
 
 <div class="mobile-bar">
-  <a class="m-btn m-call" href="tel:01041258868">전화 문의</a>
-  <a class="m-btn m-kakao" href="https://pf.kakao.com/_dRmtK">카카오톡 상담</a>
+  <a class="m-btn m-call" href="tel:01041258868" data-i18n="mb_call">전화 문의</a>
+  <a class="m-btn m-kakao" href="https://pf.kakao.com/_dRmtK" data-i18n="mb_kakao">카카오톡 상담</a>
 </div>
 
 <script>
@@ -1925,6 +1967,32 @@ footer {
   };
 
   renderColList();
+
+const SITE_I18N = {"en": {"nav_cta": "Consult", "tab_home": "Home", "tab_services": "Services", "tab_portfolio": "Portfolio", "tab_class": "Training", "tab_column": "SMP Columns", "tab_reviews": "Reviews", "tab_faq": "FAQ", "tab_contact": "Location", "hero_title": "Natural enough<br>to look like your own hair.", "hero_sub": "Scalp Micropigmentation designed not just for today, but for lasting results.<br>Chosen by those who recognize true detail.", "hero_desc": "<strong>Modeline Scalp SMP &amp; Head Spa</strong> is located 6 minutes on foot from Balsan &amp; Magok Stations in Gangseo-gu, Seoul (near Gimpo Airport), with over 7 years of specialized SMP experience. Every session starts with a direct 1:1 diagnosis by the director—covering parting &amp; crown density, hairline design, old-SMP/scar cover-ups, and 1:1 training—with honest guidance on what will look truly natural.", "hero_btn1": "KakaoTalk 1:1 Consult", "hero_btn2": "View Services", "m1_v": "7+ yrs", "m1_l": "Magok SMP Specialist", "m2_l": "Director 1:1 Diagnosis", "m3_v": "6 min", "m3_l": "Walk from Balsan/Magok Stn.", "p_sec": "Why Clients Trust Modeline Over Time", "p1_t": "6 months & 1 year later matters more than day one", "p1_c": "Same scalp: right after session vs. 6 months later", "p1_d": "Rather than chasing overly dark day-one density, we calibrate pressure, depth, and carbon-black tone to your scalp type so dots stay crisp without blurring or turning blue.", "p2_t": "We design overall balance, not just one spot", "p2_c": "Parting & crown: before · after · 6 months later", "p2_d": "We plan around the flow of your parting, crown whorl, hairline baby hairs, and future hair-loss progression so the result blends seamlessly with zero harsh edges.", "p3_t": "We honestly tell you what shouldn’t be done", "p3_c": "Previous shop (8 mo) vs. Modeline cover-up (6 mo)", "p3_d": "Your understanding comes before booking a procedure. It is always fine to visit for consultation only, and we candidly explain realistic limits for prior marks or wide ranges.", "p_read": "Read column (KR) →", "sv_sec": "Services", "sv_lead": "Recommended sessions and pricing vary by area, scalp condition, and prior pigment marks.", "sv1_tag": "Density", "sv1_t": "Parting & Crown SMP", "sv1_d": "Subtly softens visible scalp shine along the part and crown for a naturally fuller appearance.", "sv2_tag": "Hairline", "sv2_t": "M-Shape & Hairline SMP", "sv2_d": "Connects receding male and female frontal lines smoothly into existing baby hairs.", "sv3_tag": "Correction", "sv3_t": "Old SMP & Scar Cover-Up", "sv3_d": "Diagnoses bluish, blurred prior work or hair-transplant strip scars and restores them step by step.", "sv4_tag": "Education", "sv4_t": "1:1 SMP Training Course", "sv4_d": "In-depth hands-on training from theory and dot control to density design and real client consultations.", "sv_price": "Quoted by area after consult", "sv3_price": "Photo pre-check available", "sv4_price": "Individual consult", "sv_inquire": "Inquire →", "sv_more": "Details →", "proc_t": "Process", "st1_t": "1:1 Scalp Check", "st1_d": "Check density & exposure", "st2_t": "Design & Tone", "st2_d": "Matched to face & hair", "st3_t": "Layered Sessions", "st3_d": "Gradual natural density", "st4_t": "Aftercare Guide", "st4_d": "Long-term maintenance", "pf_sec": "Portfolio", "pf_lead": "Explore more real case photos and videos below.", "pf_ig": "Instagram @modeline_scalp", "pf_yt": "YouTube @modelinescalp", "open_arrow": "Open →", "call_arrow": "Call →", "cl_sec": "Modeline 1:1 SMP Training", "cl_lead": "Led personally by the director with 7+ years of Magok studio experience—small-group 1:1 mastery from theory to real consultations. (Officially registered beauty education.)", "cl1_t": "Scalp Science & SMP Fundamentals", "cl1_d": "Scalp types, hair direction, pigment shifts, hygiene standards, and selecting machines, needles, and pigments.", "cl2_t": "Dot Control & Tone Balance", "cl2_d": "Intensive practice in pressure, depth, and angle control to prevent blurring and create organic dot patterns.", "cl3_t": "Area Design & Cover-Up Judgment", "cl3_d": "Case-based design for partings, crowns, hairlines, prior SMP marks, and scars.", "cl4_t": "Consultation & Long-Term Retention", "cl4_d": "Diagnosis workflow, session planning, touch-ups, and aftercare guidance for sustainable studio operations.", "cl_cta1": "KakaoTalk Training Inquiry", "cl_cta2": "Call Training Inquiry · 010-4125-8868", "cl_note": "* Tuition, schedule, and full curriculum are provided individually upon inquiry.", "col_sec": "SMP Columns (Original Korean)", "col_lead": "22 real field notes on SMP standards, maintenance, and consultation written in Korean. Use browser translate or contact us in English.", "col_write": "+ Write", "rv_sec": "Naver Place Visitor Reviews", "rv_lead": "Real verified reviews from clients who visited Modeline SMP in Magok, Seoul. (As of 2026-12-25; original Korean quotes shown below.)", "rv_meta": "157 Naver Place reviews · 56 ratings (51 reviewers)", "kw1": "Great results", "kw2": "Customized care", "kw3": "Meticulous work", "kw4": "Kind & welcoming", "kw5": "Premium atmosphere", "rv_all": "View all 157 reviews on Naver Place", "fq_sec": "Frequently Asked Questions", "fq_lead": "Compiled directly from real consultation and treatment standards in Modeline’s SMP Columns.", "fq1_q": "Why do you quote prices after consultation or photos?", "fq1_a": "Even for the same concern such as crown or parting, the required area, existing hair density, and prior marks differ greatly. If an in-person visit feels inconvenient, clear photos under bright lighting let us share an estimated range first.", "fq2_q": "Is it okay to come for consultation only?", "fq2_a": "Of course. Modeline never pressures clients into booking after a consultation. Feel free to hear an honest assessment of what is possible and take all the time you need.", "fq3_q": "Can I treat just the part line or just the crown?", "fq3_a": "Not always together, but if thinning continues from the parting into the crown whorl, filling only one spot can make the contrast stand out. We check the part origin, density, and whorl direction to design a seamless zone.", "fq4_q": "Why do dots blur, enlarge, or change color over time?", "fq4_a": "Oversized initial dots, tight spacing, improper depth/pressure, skin reaction, and pigment aging all play a role. Before covering faded or bluish work, we always inspect the remaining tone and borders first.", "fq5_q": "Can old SMP marks from another shop be covered right away?", "fq5_a": "Directly adding ink over existing pigment can make the area overly dark or muddy. We evaluate dot size, boundaries, color spread, and remaining hair first to decide between cover-up or stabilization/removal first.", "fq6_q": "How is hairline SMP different from cheap scalp painting?", "fq6_a": "Darkening empty skin is very different from blending naturally with existing hair. A proper hairline transitions softly from sparse front dots to fuller mid density while accounting for future hair loss and adjustability.", "fq7_q": "Why use black tones instead of brown pigment?", "fq7_a": "Considering dark hair undertones, melanin interaction, and long-term aging, brown pigments often shift into unwanted hues. Calibrating black tones by dilution and spacing gives far more stable long-term results.", "fq8_q": "Why might a 6-month refinement be recommended?", "fq8_a": "Skin regeneration and daily habits (UV, sweat, oiliness, scalp condition) subtly affect healed dot clarity. Evaluating settled dots months later lets us refine only the exact spots needed.", "fq9_q": "Hair transplant vs. SMP — and can scars be covered?", "fq9_a": "Transplants relocate real follicles, while SMP visually reduces scalp contrast to look fuller. Both can be chosen separately or combined, and strip scars from hair transplants can also be camouflaged after skin checks.", "fq10_q": "Will it look natural with gray hair? How do I maintain it?", "fq10_a": "Even with salt-and-pepper hair, adjusting dot density and spacing softens contrast naturally. Avoid heavy friction, strong UV, excessive heat, and harsh washing during early healing to maximize longevity.", "ct_sec": "Location & Contact", "ct_lead": "100% reservation-based. KakaoTalk offers the fastest response for procedure and training inquiries.", "ct_name_l": "Studio", "ct_name_v": "Modeline Scalp SMP & Head Spa", "ct_addr_l": "Address", "ct_addr_v": "501, G2 Plaza, 65 Magokjungang 6-ro, Gangseo-gu, Seoul<br>(6-min walk from Balsan / Magok Stn.)", "ct_hour_l": "Hours", "ct_hour_v": "Daily 10:00 – 24:00 (By appointment)", "ct_tel_l": "Phone", "ct_amen_l": "Amenities", "ct_amen_v": "Free parking · Pet-friendly", "ct_ch1": "KakaoTalk 1:1 Consultation", "ct_ch2": "Naver Place · Map", "mb_call": "Call Us", "mb_kakao": "KakaoTalk"}, "zh": {"nav_cta": "咨询", "tab_home": "首页", "tab_services": "项目介绍", "tab_portfolio": "案例", "tab_class": "培训课程", "tab_column": "SMP专栏", "tab_reviews": "评价", "tab_faq": "常见问题", "tab_contact": "地址交通", "hero_title": "自然不露痕迹，<br>宛如原生秀发。", "hero_sub": "不只看当下效果，更注重长期维持的头皮纹发。<br>懂得细节差异的人都会选择的地方。", "hero_desc": "<strong>Modeline 头皮SMP &amp; 头皮护理</strong>位于首尔江西区麻谷（距钵山站、麻谷站步行6分钟，邻近金浦机场），拥有7年以上专业经验。由院长1对1亲自诊断，提供发缝/头顶加密、M型发际线设计、他店残印及疤痕修复、1对1培训课程，比起盲目推荐，更会如实告知自然可实现的范围。", "hero_btn1": "KakaoTalk 1对1咨询", "hero_btn2": "查看项目", "m1_v": "7年+", "m1_l": "麻谷专业头皮纹发", "m2_l": "院长1对1诊断操作", "m3_v": "6分钟", "m3_l": "钵山/麻谷站步行", "p_sec": "时间越久越安心的 Modeline 标准", "p1_t": "比起刚做完，6个月与1年后才是标准", "p1_c": "同一头皮：操作直后 vs 6个月后点状对比", "p1_d": "比起追求刚做完过深的浓度，我们根据头皮类型分阶段控制力度、深度与黑灰色调，防止日后晕染或发蓝。", "p2_t": "不看局部，而看整体平衡", "p2_c": "发缝·头顶：术前 · 直后 · 6个月后", "p2_d": "综合计算发缝、头顶发旋走向、M型碎发与未来变化，只建议能够无边界自然衔接的范围。", "p3_t": "不能做的项目，我们会先直说", "p3_c": "他店8个月残印 vs Modeline修复6个月后", "p3_d": "比起成交，顾客的充分理解更重要。只来咨询不操作也完全没关系，他店残印或过大范围都会如实说明局限。", "p_read": "阅读专栏(韩文) →", "sv_sec": "项目介绍", "sv_lead": "根据部位、头皮状态及是否存在旧残印，建议次数与费用会有所不同。", "sv1_tag": "密度增强", "sv1_t": "发缝 · 头顶 SMP", "sv1_d": "自然降低灯光下明显的头皮反光，打造丰盈饱满的发量视觉效果。", "sv2_tag": "发际线", "sv2_t": "M型 · 发际线 SMP", "sv2_d": "将男女前额空缺处与原生碎发自然衔接，塑造柔和轮廓。", "sv3_tag": "修复", "sv3_t": "他店残印 · 疤痕修复", "sv3_d": "针对发蓝晕染的旧纹发及植发切口疤痕，先诊断状态再分阶段补救。", "sv4_tag": "教育培训", "sv4_t": "SMP 1对1培训课程", "sv4_d": "从理论、点控技巧、密度设计到真实咨询话术，深度现场教学。", "sv_price": "咨询后按面积报价", "sv3_price": "可先发照片评估", "sv4_price": "常年个别咨询", "sv_inquire": "咨询 →", "sv_more": "详情 →", "proc_t": "服务流程", "st1_t": "1对1头皮诊断", "st1_d": "确认发量与露白范围", "st2_t": "设计 · 色调规划", "st2_d": "贴合脸型与发型", "st3_t": "分阶段操作", "st3_d": "逐次叠加自然密度", "st4_t": "术后 · 维护指导", "st4_d": "注意事项与长期护理", "pf_sec": "真实案例", "pf_lead": "更多案例照片与视频请在下方查看。", "pf_ig": "Instagram @modeline_scalp", "pf_yt": "YouTube @modelinescalp", "open_arrow": "打开 →", "call_arrow": "拨打 →", "cl_sec": "Modeline SMP 1对1培训课程", "cl_lead": "由在首尔麻谷直营7年以上的院长亲自授课，小班1对1指导从理论到实战设计及顾客咨询。（正式注册皮肤美容教育机构）", "cl1_t": "头皮与皮肤原理及SMP基础", "cl1_d": "掌握头皮类型、毛流、变色原理、卫生标准及仪器针头色料选择。", "cl2_t": "点控技巧 · 色调平衡", "cl2_d": "集中训练减少晕染变色的力度、深度与角度控制，呈现自然不规则点状。", "cl3_t": "分区设计 · 残印修复判断", "cl3_d": "结合真实案例学习发缝、头顶、发际线设计及他店残印疤痕判断标准。", "cl4_t": "咨询流程 · 长期维持经验", "cl4_d": "完整梳理术前诊断、次数规划、补色与术后护理等门店长期经营要点。", "cl_cta1": "KakaoTalk 培训咨询", "cl_cta2": "电话培训咨询 · 010-4125-8868", "cl_note": "※ 学费、课程日程与详细大纲将在个别咨询时说明。", "col_sec": "SMP 专栏（韩文原版）", "col_lead": "收录22篇韩国麻谷门店实战经验与维护标准（韩文原文），可使用浏览器翻译或直接用中文联系我们。", "col_write": "+ 写文章", "rv_sec": "Naver Place 顾客真实评价", "rv_lead": "来自首尔麻谷 Modeline SMP 实际到访顾客的真实评分与评价（截至2026-12-25，下方保留韩文原评）。", "rv_meta": "Naver Place 评价157条 · 评分56个(51人)", "kw1": "护理效果好", "kw2": "定制护理细致", "kw3": "操作非常细心", "kw4": "服务亲切", "kw5": "环境高级", "rv_all": "查看 Naver Place 全部157条评价", "fq_sec": "常见问题", "fq_lead": "根据 Modeline SMP 专栏中的真实咨询与操作标准整理。", "fq1_q": "为什么需要咨询或看照片后才能报价？", "fq1_a": "同样是头顶或发缝问题，露白面积、原生发密度及是否有残印都会导致操作范围与次数差异很大。不便到店时，可先在明亮光线下拍照获取大致费用与方向。", "fq2_q": "只来咨询不决定操作也可以吗？", "fq2_a": "完全可以。Modeline 绝不强迫消费，您可以充分听取当前头皮状态下可实现的效果与局限后再慢慢决定。", "fq3_q": "发缝和头顶可以只做其中一个部位吗？", "fq3_a": "不一定都要一起做，但如果发缝一路稀疏到头顶发旋，只填一处会凸显密度断层。我们会综合起点、发量与发旋方向确定自然衔接的范围。", "fq4_q": "头皮纹发为什么会出现晕染、点变大或变色？", "fq4_a": "通常与初始点过大过密、力度深度不当、皮肤反应及时间老化有关。若感觉晕染或发蓝，切勿直接覆盖，应先检查残留色调与边界。", "fq5_q": "以前在他店做的残印可以直接覆盖吗？", "fq5_a": "在已有色料处盲目叠加会让颜色更深更花。需先评估旧点大小、边界、色感分布及剩余毛量，再判断是适合修复还是先清洗稳定。", "fq6_q": "男士发际线廉价涂黑和专业SMP有什么区别？", "fq6_a": "单纯涂黑与自然衔接原生发完全不同。专业发际线需要前缘疏淡、中段过渡自然、与原发无缝融合，并兼顾未来脱发变化与可调整性。", "fq7_q": "为什么用黑色系色料而不是棕色？", "fq7_a": "结合毛发底色、皮肤黑色素反应及长期稳定性，棕色更容易演变为不自然的偏色。通过调节黑色色料浓度与间距，长期效果更稳定。", "fq8_q": "为什么6个月后可能需要微调补色？", "fq8_a": "皮肤代谢及日常环境（紫外线、出汗、出油）会让点状清晰度略有变化。待稳定后再看实际留色，只对需要部位做精细补强最自然。", "fq9_q": "植发和头皮纹发哪个更适合？疤痕也能遮盖吗？", "fq9_a": "植发是移植真实毛囊，SMP则是降低头皮反光营造浓密视觉效果，两者可单选或互补。植发切口疤痕等也能在诊断皮肤状态后自然遮盖。", "fq10_q": "有白头发会显得不自然吗？维持期如何护理？", "fq10_a": "即使夹杂白发，通过调整点状浓度与间距也能自然降低反差。恢复初期避免强烈摩擦、暴晒、过热及过度清洁，有助于延长维持时间。", "ct_sec": "地址与预约咨询", "ct_lead": "100% 预约制，通过 KakaoTalk 联系可最快回复项目与培训咨询。", "ct_name_l": "店名", "ct_name_v": "Modeline 头皮SMP & 头皮护理", "ct_addr_l": "地址", "ct_addr_v": "首尔特别市江西区麻谷中央6路65 G2 Plaza 501室<br>(距钵山站 · 麻谷站步行6分钟)", "ct_hour_l": "营业时间", "ct_hour_v": "每日 10:00 – 24:00（预约制）", "ct_tel_l": "电话", "ct_amen_l": "便利设施", "ct_amen_v": "免费停车 · 可携带宠物", "ct_ch1": "KakaoTalk 1对1咨询", "ct_ch2": "Naver Place · 地图", "mb_call": "电话咨询", "mb_kakao": "KakaoTalk咨询"}, "ja": {"nav_cta": "相談予約", "tab_home": "ホーム", "tab_services": "施術案内", "tab_portfolio": "症例", "tab_class": "スクール", "tab_column": "SMPコラム", "tab_reviews": "口コミ", "tab_faq": "FAQ", "tab_contact": "アクセス", "hero_title": "気づかれないほど自然に、<br>本来の自分の髪のように。", "hero_sub": "今だけでなく、その先の定着まで考えるヘアアートメイク(SMP)。<br>ディテールの違いを知る方に選ばれるサロン。", "hero_desc": "<strong>モドライン 頭皮SMP＆ヘッドスパ</strong>は、ソウル江西区・麻谷（鉢山駅・麻谷駅から徒歩6分／金浦空港近く）にあるSMP歴7年以上の専門サロンです。院長が1:1で頭皮状態を直接診断し、分け目・頭頂部の密度補正、M字・生え際デザイン、他店跡・傷跡カバー、1:1スクールを行い、無理に勧めるのではなく自然に表現できる範囲から正直にご案内します。", "hero_btn1": "KakaoTalk 1:1相談", "hero_btn2": "施術案内を見る", "m1_v": "7年以上", "m1_l": "麻谷 SMP専門", "m2_l": "院長1:1診断・施術", "m3_v": "6分", "m3_l": "鉢山・麻谷駅 徒歩", "p_sec": "時間が経っても安心できる、モドラインの基準", "p1_t": "直後より6ヶ月・1年後の状態が基準です", "p1_c": "同一頭皮：施術直後 vs 6ヶ月後ドット比較", "p1_d": "直後に濃く見せることより、時間が経っても滲みや青みが出ないよう、圧力・深さ・黒トーンを頭皮タイプに合わせて段階的に設計します。", "p2_t": "一部だけでなく全体のバランスを見ます", "p2_c": "分け目・頭頂部：施術前・直後・6ヶ月後", "p2_d": "分け目やつむじの流れ、M字の産毛や将来の変化まで計算し、境目なく自然につながる範囲のみをご提案します。", "p3_t": "できないことは先に正直にお伝えします", "p3_c": "他店8ヶ月経過 vs モドライン再カバー6ヶ月後", "p3_d": "施術よりもお客様のご理解を優先します。相談のみでも問題なく、他店跡や無理な範囲の限界まで包み隠さずお伝えします。", "p_read": "コラムを読む(韓国語) →", "sv_sec": "施術案内", "sv_lead": "部位や頭皮状態、他店跡の有無によって推奨回数と費用が異なります。", "sv1_tag": "密度補正", "sv1_t": "分け目・頭頂部 SMP", "sv1_d": "照明下で透ける分け目や頭頂部のトーンを自然に落とし、豊かな印象へ導きます。", "sv2_tag": "ライン設計", "sv2_t": "M字・生え際 SMP", "sv2_d": "男性・女性の生え際の空きを産毛の流れにつなげ、自然な輪郭を整えます。", "sv3_tag": "修正・カバー", "sv3_t": "他店跡・傷跡カバー", "sv3_d": "青く浮いたり滲んだ既存部位や植毛切開痕を、状態診断後に段階的に補正します。", "sv4_tag": "教育・受講", "sv4_t": "SMP 1:1スクール", "sv4_d": "理論・ドット制御・密度設計から実践カウンセリングまで現場中心で指導します。", "sv_price": "相談後に面積基準でご案内", "sv3_price": "写真での事前相談OK", "sv4_price": "随時個別相談", "sv_inquire": "相談 →", "sv_more": "詳しく →", "proc_t": "施術の流れ", "st1_t": "1:1 頭皮診断", "st1_d": "毛量・透け範囲を確認", "st2_t": "デザイン・トーン設計", "st2_d": "顔立ちと髪質に調整", "st3_t": "段階的な施術", "st3_d": "回数ごとの自然な密度", "st4_t": "アフターケア案内", "st4_d": "注意点・長期管理法", "pf_sec": "症例写真", "pf_lead": "その他のポートフォリオは下記からご覧いただけます。", "pf_ig": "Instagram @modeline_scalp", "pf_yt": "YouTube @modelinescalp", "open_arrow": "開く →", "call_arrow": "発信 →", "cl_sec": "モドライン SMP 1:1スクール", "cl_lead": "ソウル麻谷で7年以上現場を運営してきた院長が、理論から実践設計・カウンセリングまで少人数1:1で指導します。（皮膚美容教育 正式登録）", "cl1_t": "頭皮・皮膚理解とSMP原理", "cl1_d": "頭皮タイプ・毛流・色変化の原理、衛生基準、機器・ニードル・色素選定の基礎。", "cl2_t": "ドット制御・トーンバランス", "cl2_d": "滲みや変色を防ぐ圧力・深さ・角度調整と、均一にならない自然な表現を集中練習。", "cl3_t": "部位別デザイン・修正判断", "cl3_d": "分け目・頭頂部・生え際設計と、他店跡・傷跡カバーの判断基準を実例で習得。", "cl4_t": "カウンセリング・長期維持ノウハウ", "cl4_d": "事前診断・回数計画・リタッチ・アフター案内までサロン運営の流れを整理。", "cl_cta1": "KakaoTalk スクール相談", "cl_cta2": "お電話での相談 · 010-4125-8868", "cl_note": "※ 受講料・日程・カリキュラム詳細は個別相談にてご案内いたします。", "col_sec": "SMPコラム（韓国語原文）", "col_lead": "麻谷サロンでの実体験をもとにした22記事（韓国語原文）を掲載しています。ブラウザ翻訳や日本語でのお問い合わせも歓迎です。", "col_write": "+ 投稿する", "rv_sec": "Naver Place 実際の口コミ", "rv_lead": "モドラインSMPへご来店されたお客様のリアルなレビューです。（2026-12-25基準・原文韓国語）", "rv_meta": "Naver Place 口コミ157件・評価56件(51名)", "kw1": "ケア効果が良い", "kw2": "丁寧なカスタムケア", "kw3": "施術が細かい", "kw4": "親切な対応", "kw5": "上品な雰囲気", "rv_all": "Naver Place 全157件の口コミを見る", "fq_sec": "よくある質問", "fq_lead": "モドラインのSMPコラムに記載した実際の相談・施術基準をもとにまとめました。", "fq1_q": "なぜ相談や写真確認の後に料金案内をするのですか？", "fq1_a": "同じお悩みでも、透けている面積・既存毛の密度・他店跡の有無で必要な範囲と回数が大きく異なるためです。ご来店前の場合、明るい照明下のお写真から目安をご案内できます。", "fq2_q": "相談だけでも大丈夫ですか？", "fq2_a": "もちろんです。モドラインでは相談後の無理な勧誘は一切行いません。現在の頭皮状態で可能な範囲と限界をご確認のうえ、じっくりご検討ください。", "fq3_q": "分け目と頭頂部、どちらか一部だけも可能ですか？", "fq3_a": "必ず同時である必要はありませんが、分け目からつむじまで透けが続く場合、片方だけ埋めると密度差が目立つことがあります。全体の流れを見て自然な範囲をご提案します。", "fq4_q": "滲み・ドットの肥大化・変色はなぜ起きますか？", "fq4_a": "初期ドットが大きすぎたり間隔が狭すぎる場合や、深さ・圧力・肌反応・経年変化が重なって起こります。すぐ覆い直す前に、残った色と境界状態の確認が大切です。", "fq5_q": "他店で入れた跡の上からすぐカバーできますか？", "fq5_a": "既存色素の上に無計画に重ねると濃く不自然になることがあります。ドットの大きさ・境界・色分布・毛量を見て、再カバーか除去・安定化が先かを判断します。", "fq6_q": "安価な頭皮ペインティングとSMPの違いは何ですか？", "fq6_a": "単に黒く塗ることと既存毛に馴染ませることは異なります。前方は繊細に、中央は密度を持たせて段階的に表現し、将来の薄毛進行や修正のしやすさも考慮します。", "fq7_q": "茶色ではなく黒系色素を使う理由は？", "fq7_a": "髪色やメラニン反応、長期的な安定性を考慮すると、茶系は望まない色味へ変化しやすいためです。黒トーンを濃度と間隔で調整する方が長期間安定します。", "fq8_q": "6ヶ月後のリタッチ・補完はなぜ必要なのですか？", "fq8_a": "肌のターンオーバーや生活環境（紫外線・汗・皮脂）によって発色や鮮明度が変わるためです。定着後の状態を見て必要な箇所のみ繊細に補うのが長持ちのコツです。", "fq9_q": "植毛とSMPの違いは？傷跡もカバーできますか？", "fq9_a": "植毛は毛を移植する方法、SMPは地肌の透けコントラストを減らす方法です。併用も可能で、植毛の切開傷跡なども皮膚状態を確認のうえ自然にカバーできます。", "fq10_q": "白髪があっても不自然になりませんか？維持のコツは？", "fq10_a": "白髪が混ざっていても、濃度と間隔を調整すればコントラストを穏やかに抑えられます。施術初期は強い刺激・紫外線・過度な熱や洗髪を避けることで長持ちします。", "ct_sec": "アクセス・お問い合わせ", "ct_lead": "100%予約制です。KakaoTalkから最も早くご案内できます。", "ct_name_l": "店名", "ct_name_v": "モドライン 頭皮SMP＆ヘッドスパ", "ct_addr_l": "住所", "ct_addr_v": "ソウル特別市江西区麻谷中央6路65 G2プラザ501号<br>（鉢山駅・麻谷駅 徒歩6分）", "ct_hour_l": "営業時間", "ct_hour_v": "毎日 10:00 – 24:00（予約制）", "ct_tel_l": "電話", "ct_amen_l": "設備", "ct_amen_v": "無料駐車場あり・ペット同伴可", "ct_ch1": "KakaoTalk 1:1相談", "ct_ch2": "Naver Place・地図", "mb_call": "電話相談", "mb_kakao": "KakaoTalk相談"}};
+const KO_ORIG = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { KO_ORIG['t:' + el.dataset.i18n] = el.textContent; });
+document.querySelectorAll('[data-i18n-html]').forEach(el => { KO_ORIG['h:' + el.dataset.i18nHtml] = el.innerHTML; });
+function setSiteLang(lang) {
+  if (!['ko','en','zh','ja'].includes(lang)) lang = 'ko';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    el.textContent = (lang === 'ko') ? (KO_ORIG['t:' + k] || el.textContent) : (SITE_I18N[lang][k] || KO_ORIG['t:' + k]);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.dataset.i18nHtml;
+    el.innerHTML = (lang === 'ko') ? (KO_ORIG['h:' + k] || el.innerHTML) : (SITE_I18N[lang][k] || KO_ORIG['h:' + k]);
+  });
+  try { localStorage.setItem('ml_site_lang', lang); } catch(e) {}
+}
+(function(){
+  try {
+    const saved = localStorage.getItem('ml_site_lang');
+    if (saved && saved !== 'ko') setSiteLang(saved);
+  } catch(e) {}
+})();
+
 </script>
 </body>
 </html>
