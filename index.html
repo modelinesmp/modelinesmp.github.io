@@ -1212,6 +1212,96 @@ footer {
   .nav-cta { font-size: 12px; padding: 6px 10px; }
 }
 
+
+/* Live Instagram Feed (Behold JSON) */
+.ig-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .ig-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+.ig-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.16s, box-shadow 0.16s;
+}
+.ig-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(35, 33, 28, 0.08);
+}
+.ig-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #E8E3D9;
+  overflow: hidden;
+}
+.ig-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ig-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(35, 33, 28, 0.72);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+.ig-meta {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ig-cap {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ig-date {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.ig-status {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 20px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ig-credit {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
 </style>
 </head>
 <body>
@@ -1406,20 +1496,11 @@ footer {
         <span data-i18n="open_arrow">열기 →</span>
       </a>
     </div>
-    <div class="gallery">
-      <div class="photo-slot">
-        <strong>가르마 밀도 보강</strong>
-        <span>전후 사진 자리</span>
-      </div>
-      <div class="photo-slot">
-        <strong>M자 · 헤어라인</strong>
-        <span>전후 사진 자리</span>
-      </div>
-      <div class="photo-slot">
-        <strong>정수리 · 흉터 커버</strong>
-        <span>전후 사진 자리</span>
-      </div>
+    <div id="ig-feed-root">
+      <div class="ig-status" id="ig-status">@modeline_scalp 최신 인스타그램 피드를 불러오는 중입니다…</div>
+      <div class="ig-grid" id="ig-grid" style="display:none;"></div>
     </div>
+    <div class="ig-credit">실시간 연동 · @modeline_scalp (최신 6개 게시물 자동 갱신)</div>
   </div>
 </section>
 
@@ -1991,6 +2072,42 @@ function setSiteLang(lang) {
     const saved = localStorage.getItem('ml_site_lang');
     if (saved && saved !== 'ko') setSiteLang(saved);
   } catch(e) {}
+})();
+
+
+(function loadBeholdFeed() {
+  const FEED_URL = 'https://feeds.behold.so/08L5tmYfbHeloub3OmqG';
+  const grid = document.getElementById('ig-grid');
+  const status = document.getElementById('ig-status');
+  if (!grid || !status) return;
+  fetch(FEED_URL)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(data => {
+      const posts = (data && data.posts) ? data.posts.slice(0, 6) : [];
+      if (!posts.length) throw new Error('No posts');
+      grid.innerHTML = posts.map(p => {
+        const img = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || p.mediaUrl || '';
+        const capRaw = (p.prunedCaption || p.caption || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 2).join(' ');
+        const cap = capRaw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const dt = p.timestamp ? p.timestamp.slice(0, 10) : '';
+        const badge = p.mediaType === 'VIDEO' ? '▶ REEL' : (p.mediaType === 'CAROUSEL_ALBUM' ? '⧉' : '');
+        return '<a class="ig-card" href="' + p.permalink + '" target="_blank" rel="noopener noreferrer">' +
+          '<div class="ig-thumb-wrap">' +
+            '<img class="ig-thumb" src="' + img + '" alt="모드라인 두피문신 인스타그램 사례" loading="lazy">' +
+            (badge ? '<span class="ig-badge">' + badge + '</span>' : '') +
+          '</div>' +
+          '<div class="ig-meta">' +
+            '<div class="ig-cap">' + (cap || '@modeline_scalp') + '</div>' +
+            '<div class="ig-date">' + dt + '</div>' +
+          '</div>' +
+        '</a>';
+      }).join('');
+      status.style.display = 'none';
+      grid.style.display = 'grid';
+    })
+    .catch(() => {
+      status.innerHTML = '인스타그램 피드를 불러오지 못했어요. <a href="https://www.instagram.com/modeline_scalp" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">@modeline_scalp에서 직접 보기 →</a>';
+    });
 })();
 
 </script>
