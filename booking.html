@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MODELINE Head Spa | Online Booking</title>
-<meta name="description" content="Book private Korean Head Spa at MODELINE in Magok, Gangseo-gu, Seoul. Options for international guests (1 or 2) and Korean guests (1인·2인).">
+<title>MODELINE | Online Booking (Head Spa &amp; SMP)</title>
+<meta name="description" content="Book private Korean Head Spa or Scalp Micropigmentation (SMP / 두피문신) at MODELINE in Magok, Gangseo-gu, Seoul. Contact via KakaoTalk, Instagram DM, or WeChat.">
 <link rel="canonical" href="https://modelinesmp.github.io/booking.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://modelinesmp.github.io/booking.html">
-<meta property="og:title" content="MODELINE Head Spa | Online Booking">
-<meta property="og:description" content="Head Spa booking for Foreigners (1/2 Guests) and 내국인 예약 (1인·2인) in Magok, Seoul.">
+<meta property="og:title" content="MODELINE | Online Booking (Head Spa &amp; SMP)">
+<meta property="og:description" content="Head Spa &amp; SMP booking for Foreigners and 내국인 예약 in Magok, Seoul. Inquiries via KakaoTalk, Instagram DM, and WeChat.">
 <style>
   :root {
     --bg: #F7F4EE;
@@ -60,20 +60,24 @@
   }
   .jump {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     margin-bottom: 22px;
   }
   .jump a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     text-decoration: none;
     background: var(--card);
     color: var(--taupe-dark);
     border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 10px 12px;
-    font-size: 13.5px;
+    padding: 10px 6px;
+    font-size: 12.5px;
     font-weight: 700;
+    line-height: 1.25;
   }
   .jump a:hover {
     background: var(--soft);
@@ -162,6 +166,96 @@
   .btn:hover, .btn:active {
     background: var(--taupe-dark);
   }
+  .inquiry-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .btn-outline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-decoration: none;
+    background: #FAF8F4;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-outline:hover, .btn-outline:active {
+    background: var(--soft);
+    border-color: var(--taupe);
+  }
+  .btn-outline small {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .wx-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(42, 37, 32, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .wx-backdrop.open {
+    display: flex;
+  }
+  .wx-modal {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 20px 18px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(42, 37, 32, 0.22);
+  }
+  .wx-modal h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .wx-modal p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .wx-id-box {
+    background: #FAF8F4;
+    border: 1px dashed var(--taupe);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+    user-select: all;
+  }
+  .wx-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wx-close {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 12px;
+  }
   .info {
     background: var(--soft);
     border: 1px solid var(--line);
@@ -212,13 +306,14 @@
   <main class="wrap">
     <header>
       <div class="eyebrow">MODELINE · Magok, Seoul</div>
-      <h1>Online Head Spa Booking</h1>
-      <p class="subtitle">Select your option to continue directly on Naver Booking · 원하시는 예약을 선택해 주세요</p>
+      <h1>Online Booking &amp; Inquiry</h1>
+      <p class="subtitle">Head Spa &amp; SMP (두피문신) · 원하시는 예약이나 문의를 선택해 주세요</p>
     </header>
 
     <nav class="jump" aria-label="Quick jump">
-      <a href="#foreigners">International Guests</a>
-      <a href="#korean">한국인 예약 (내국인)</a>
+      <a href="#foreigners">Head Spa<br>(Foreigners)</a>
+      <a href="#korean">헤드스파<br>(내국인)</a>
+      <a href="#smp">두피문신<br>(SMP)</a>
     </nav>
 
     <section id="foreigners" aria-label="International guest booking options">
@@ -281,6 +376,46 @@
       </div>
     </section>
 
+    <section id="smp" aria-label="두피문신(SMP) 예약 및 문의">
+      <div class="sec-head">
+        <h2>두피문신 (SMP)</h2>
+        <span>Scalp Micropigmentation</span>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="badge">1:1 맞춤 디자인 · 바로 확정</span>
+          <h3>모드라인 두피문신 예약 (SMP)</h3>
+          <p>가르마 · 정수리 · M자 헤어라인 · 흉터 커버 1:1 맞춤 상담 및 예약입니다. 예약금은 시술·수강 진행 시 차감되며, 미진행 시 전액 환불됩니다.</p>
+          <p style="font-size:12.5px;margin-top:-5px;">1:1 custom consultation for parting, crown, hairline, and scar cover-up. Deposit is deducted upon treatment/training or fully refunded if you do not proceed.</p>
+          <div class="meta">
+            <span><strong>예약 방식</strong> 네이버 바로 확정</span>
+            <span><strong>Confirmation</strong> Instant</span>
+          </div>
+          <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/7697294?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">두피문신 네이버 예약하기 →</a>
+        </article>
+
+        <article class="card">
+          <span class="badge">사진 상담 · 시술 · 수강 문의</span>
+          <h3>두피문신 문의 · Inquiry</h3>
+          <p>편하신 채널로 두피 사진이나 궁금한 점을 보내 주시면 상담해 드립니다. (Contact us via your preferred channel.)</p>
+          <div class="inquiry-btns">
+            <a class="btn-outline" href="https://pf.kakao.com/_dRmtK" target="_blank" rel="noopener noreferrer">
+              <span>카카오채널 문의</span>
+              <small>한국어 · KakaoTalk →</small>
+            </a>
+            <a class="btn-outline" href="https://www.instagram.com/modeline_scalp/" target="_blank" rel="noopener noreferrer">
+              <span>Instagram DM 문의</span>
+              <small>EN · JA · @modeline_scalp →</small>
+            </a>
+            <button type="button" class="btn-outline" onclick="openWeChatModal()">
+              <span>위챗 문의 (WeChat)</span>
+              <small>中文 · ID: modeline_smp →</small>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="info" aria-label="Appointment information">
       <h3>Before You Book · 예약 전 안내</h3>
       <ul>
@@ -299,5 +434,51 @@
       <a href="https://modelinesmp.github.io/">← Back to MODELINE Homepage</a>
     </div>
   </main>
+
+  <div class="wx-backdrop" id="wx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wx-modal-title" onclick="if(event.target===this)closeWeChatModal()">
+    <div class="wx-modal">
+      <h3 id="wx-modal-title">WeChat · 위챗 문의</h3>
+      <p>위챗 앱에서 아래 아이디를 검색해 친구 추가해 주세요.<br>Search the ID below in WeChat to add us.</p>
+      <div class="wx-id-box" id="wx-id-text">modeline_smp</div>
+      <div class="wx-actions">
+        <button type="button" class="btn" id="wx-copy-btn" onclick="copyWeChatId()">아이디 복사 · Copy ID</button>
+        <a class="btn-outline" style="justify-content:center;" href="weixin://">WeChat 앱 열기 · Open WeChat</a>
+      </div>
+      <button type="button" class="wx-close" onclick="closeWeChatModal()">닫기 · Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openWeChatModal() {
+      document.getElementById('wx-modal-backdrop').classList.add('open');
+    }
+    function closeWeChatModal() {
+      document.getElementById('wx-modal-backdrop').classList.remove('open');
+    }
+    function copyWeChatId() {
+      var id = 'modeline_smp';
+      var btn = document.getElementById('wx-copy-btn');
+      var done = function () {
+        btn.textContent = '복사 완료 · Copied: modeline_smp';
+        setTimeout(function () { btn.textContent = '아이디 복사 · Copy ID'; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(done).catch(function () { fallbackCopy(id, done); });
+      } else {
+        fallbackCopy(id, done);
+      }
+    }
+    function fallbackCopy(text, cb) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+  </script>
 </body>
 </html>
