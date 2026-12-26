@@ -1489,6 +1489,61 @@ footer {
   margin-top: 2px;
 }
 
+
+.sv-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.sv-gallery button {
+  padding: 0;
+  border: 1px solid rgba(35, 33, 28, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+  cursor: pointer;
+  display: block;
+}
+.sv-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+.sv-zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 15, 0.86);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 18px;
+}
+.sv-zoom-backdrop.open { display: flex; }
+.sv-zoom-backdrop img {
+  max-width: 100%;
+  max-height: 88vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  background: #FFFFFF;
+}
+.sv-zoom-close {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+}
+
 </style>
 </head>
 <body>
@@ -1606,6 +1661,12 @@ footer {
         <div class="service-tag" data-i18n="sv1_tag">밀도 보강</div>
         <h3 data-i18n="sv1_t">가르마 · 정수리 SMP</h3>
         <p data-i18n="sv1_d">조명 아래 훤히 비치는 가르마와 정수리 톤을 자연스럽게 낮춰 풍성한 인상을 만듭니다.</p>
+        <div class="sv-gallery" aria-label="가르마 · 정수리 SMP 시술 사례">
+          <button type="button" onclick="openImgZoom('images/services/parting-1.jpg','가르마 두피문신 전후 사례 1')"><img src="images/services/parting-1.jpg" alt="가르마 두피문신 전후 사례 1" loading="lazy"></button>
+          <button type="button" onclick="openImgZoom('images/services/parting-2.jpg','가르마 정수리 두피문신 전후 사례 2')"><img src="images/services/parting-2.jpg" alt="가르마 정수리 두피문신 전후 사례 2" loading="lazy"></button>
+          <button type="button" onclick="openImgZoom('images/services/parting-3.jpg','남성 정수리 가마 두피문신 전후 사례 3')"><img src="images/services/parting-3.jpg" alt="남성 정수리 가마 두피문신 전후 사례 3" loading="lazy"></button>
+          <button type="button" onclick="openImgZoom('images/services/parting-4.jpg','여성 가르마 두피문신 전후 사례 4')"><img src="images/services/parting-4.jpg" alt="여성 가르마 두피문신 전후 사례 4" loading="lazy"></button>
+        </div>
         <div class="service-foot">
           <span data-i18n="sv_price">상담 후 면적 기준 안내</span>
           <strong><a href="https://pf.kakao.com/_dRmtK" data-consult-link="1" data-i18n="sv_inquire">문의 →</a></strong>
@@ -2453,6 +2514,27 @@ function setSiteLang(lang) {
     <div id="wx-copied-msg" class="wx-copied"></div>
   </div>
 </div>
+
+
+<div id="sv-zoom-backdrop" class="sv-zoom-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeImgZoom()">
+  <button type="button" class="sv-zoom-close" aria-label="Close" onclick="closeImgZoom()">×</button>
+  <img id="sv-zoom-img" src="" alt="">
+</div>
+<script>
+function openImgZoom(src, alt) {
+  const bd = document.getElementById('sv-zoom-backdrop');
+  const img = document.getElementById('sv-zoom-img');
+  if (!bd || !img) return;
+  img.src = src;
+  img.alt = alt || '';
+  bd.classList.add('open');
+}
+function closeImgZoom() {
+  const bd = document.getElementById('sv-zoom-backdrop');
+  if (bd) bd.classList.remove('open');
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeImgZoom(); });
+</script>
 
 </body>
 </html>
