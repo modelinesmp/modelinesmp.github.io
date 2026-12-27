@@ -175,6 +175,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     width: 100%;
     text-decoration: none;
     background: #FAF8F4;
@@ -182,20 +183,24 @@
     border: 1px solid var(--line);
     font-size: 14px;
     font-weight: 700;
-    padding: 12px 15px;
+    padding: 12px 14px;
     border-radius: 12px;
     cursor: pointer;
     font-family: inherit;
     transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-outline span {
+    white-space: nowrap;
   }
   .btn-outline:hover, .btn-outline:active {
     background: var(--soft);
     border-color: var(--taupe);
   }
   .btn-outline small {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--muted);
+    white-space: nowrap;
   }
   .wx-backdrop {
     position: fixed;
@@ -391,7 +396,7 @@
             <span><strong>예약 방식</strong> 네이버 바로 확정</span>
             <span><strong>Confirmation</strong> Instant</span>
           </div>
-          <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/7697294?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">두피문신 네이버 예약하기 →</a>
+          <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/7697294?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer" style="line-height:1.35;">두피문신 네이버 예약하기<br><span style="font-size:12.5px;font-weight:600;opacity:0.92;">Book SMP on Naver →</span></a>
         </article>
 
         <article class="card">
@@ -404,7 +409,7 @@
               <small>한국어 · KakaoTalk →</small>
             </a>
             <a class="btn-outline" href="https://www.instagram.com/modeline_scalp/" target="_blank" rel="noopener noreferrer">
-              <span>Instagram DM 문의</span>
+              <span>Instagram DM</span>
               <small>EN · JA · @modeline_scalp →</small>
             </a>
             <button type="button" class="btn-outline" onclick="openWeChatModal()">
