@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="naver-site-verification" content="1e3fa6790efb7173f3c73e294face0c2b32e33c7" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>모드라인 | 서울 두피문신 · 강서구두피문신 · 마곡 두피문신 전문</title>
 <meta name="description" content="서울 두피문신, 강서구두피문신, 마곡 두피문신 전문점 모드라인 SMP 두피문신. 발산역·마곡역 도보 6분, 7년 이상 경력 원장이 1:1로 가르마·정수리 밀도 보강, M자·헤어라인 디자인, 타샵 잔흔·흉터 커버업, 1:1 수강 상담을 진행합니다.">
 <meta name="keywords" content="서울 두피문신, 강서구두피문신, 강서구 두피문신, 마곡 두피문신, 마곡두피문신, 발산 두피문신, 모드라인 두피문신, SMP">
@@ -155,6 +156,7 @@ function openColumnPost(postId) {
 */
 
 :root {
+  color-scheme: light;
   --taupe: #8B8473;
   --taupe-deep: #6E6859;
   --taupe-soft: #EFECE5;
@@ -169,16 +171,6 @@ function openColumnPost(postId) {
   --maxw: 1080px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1B1A16;
-    --surface: #24221D;
-    --taupe-soft: #2A2822;
-    --ink: #F2EFE8;
-    --ink-muted: #B8B1A2;
-    --line: #38352D;
-  }
-}
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -464,9 +456,6 @@ a { color: inherit; text-decoration: none; }
   font-size: 13px;
   color: var(--taupe-deep);
 }
-@media (prefers-color-scheme: dark) {
-  .pillar-num { color: #B8AE99; }
-}
 .pillar h3 {
   margin: 6px 0 4px;
   font-size: 16.5px;
@@ -500,9 +489,6 @@ a { color: inherit; text-decoration: none; }
   font-size: 12px;
   color: var(--taupe-deep);
   font-weight: 600;
-}
-@media (prefers-color-scheme: dark) {
-  .service-tag { color: #C4BBA8; }
 }
 .service-card h3 {
   margin: 0;
@@ -551,9 +537,6 @@ a { color: inherit; text-decoration: none; }
   font-family: "Bodoni Moda", Georgia, serif;
   font-size: 17px;
   color: var(--taupe-deep);
-}
-@media (prefers-color-scheme: dark) {
-  .step-no { color: #C4BBA8; }
 }
 .step h4 {
   margin: 4px 0 2px;
@@ -703,18 +686,6 @@ a { color: inherit; text-decoration: none; }
   font-size: 12.5px;
   font-weight: 700;
 }
-@media (prefers-color-scheme: dark) {
-  .faq-body {
-    background: #27241E;
-    border-top-color: rgba(255, 255, 255, 0.08);
-    color: #D8D2C5;
-  }
-  .faq-body::before {
-    background: #1C1A16;
-    border-color: rgba(255, 255, 255, 0.16);
-    color: #C4BBA8;
-  }
-}
 
 /* SMP Column (Blog) */
 .col-head {
@@ -799,9 +770,6 @@ a { color: inherit; text-decoration: none; }
 .col-card-cat {
   color: var(--taupe-deep);
   font-weight: 600;
-}
-@media (prefers-color-scheme: dark) {
-  .col-card-cat { color: #C4BBA8; }
 }
 .col-card h3 {
   margin: 0;
@@ -1116,9 +1084,6 @@ footer {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
   gap: 10px;
-}
-@media (prefers-color-scheme: dark) {
-  .mobile-bar { background: rgba(27, 26, 22, 0.96); }
 }
 @media (min-width: 820px) {
   .mobile-bar { display: none; }
