@@ -990,7 +990,7 @@ footer {
         <p class="hero-sub" data-i18n="hero_sub">두피 진단기로 상태를 먼저 확인하고, 스케일링·마사지·워터테라피·샴푸·헤어팩·스팀·두피토닉 관리 순서로 맞춤 케어합니다. 프라이빗 개별룸에서 오롯이 쉬어 가세요.</p>
         <div class="hero-actions">
           <button class="btn-light" type="button" onclick="switchTab('booking')" data-i18n="hero_cta_book">헤드스파 예약하기</button>
-          <a class="btn-ghost" data-consult-link="1" href="https://pf.kakao.com/_dRmtK" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_consult">카카오톡 문의</a>
+          <a class="btn-ghost" data-consult-link="1" href="https://talk.naver.com/ct/w4gjar?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_consult">네이버 톡톡 문의</a>
         </div>
       </div>
       <div class="hero-media">
@@ -1523,7 +1523,7 @@ footer {
 </footer>
 
 <div class="mobile-bar">
-  <a class="mb-sec" data-consult-link="1" href="https://pf.kakao.com/_dRmtK" target="_blank" rel="noopener noreferrer" data-i18n="mb_consult">상담 문의</a>
+  <a class="mb-sec" data-consult-link="1" href="https://talk.naver.com/ct/w4gjar?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer" data-i18n="mb_consult">상담 문의</a>
   <button class="mb-primary" type="button" onclick="switchTab('booking')" data-i18n="mb_book">헤드스파 예약</button>
 </div>
 
@@ -1547,7 +1547,7 @@ const I18N = {
     hero_kicker: "MAGOK · PRIVATE 1:1 HEAD SPA",
     hero_title: "소리부터 편안한,<br>나만의 두피 휴식.",
     hero_sub: "두피 진단기로 상태를 먼저 확인하고, 스케일링·마사지·워터테라피·샴푸·헤어팩·스팀·두피토닉 관리 순서로 맞춤 케어합니다. 프라이빗 개별룸에서 오롯이 쉬어 가세요.",
-    hero_cta_book: "헤드스파 예약하기", hero_cta_consult: "카카오톡 문의",
+    hero_cta_book: "헤드스파 예약하기", hero_cta_consult: "네이버 톡톡 문의",
     st_loc_l: "위치", st_loc_v: "마곡·발산역 도보 6분", st_hr_l: "영업시간",
     st_rm_l: "공간", st_rm_v: "프라이빗 1:1 개별룸", st_pk_l: "편의", st_pk_v: "건물 내 주차 가능",
     why_title: "모드라인 헤드스파가 다른 이유", why_sub: "같은 헤드스파라도 두피 상태에 따라 순서와 강도가 달라야 합니다.",
@@ -1833,7 +1833,7 @@ function updateConsultLinks(lang) {
   document.querySelectorAll("[data-consult-link]").forEach(el => {
     el.onclick = null;
     if (lang === "ko") {
-      el.setAttribute("href", "https://pf.kakao.com/_dRmtK");
+      el.setAttribute("href", "https://talk.naver.com/ct/w4gjar?frm=mnmb&frm=nmb_detail#nafullscreen");
     } else if (lang === "en" || lang === "ja") {
       el.setAttribute("href", "https://www.instagram.com/modeline_Headspa");
     } else {
