@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>모드라인 랜딩 페이지 | 두피문신 · 헤드스파</title>
-<meta name="description" content="서울 강서구 마곡동 모드라인 공식 링크 안내. 두피문신(SMP)과 프라이빗 1:1 헤드스파 홈페이지, 네이버 예약, Instagram DM · 카카오톡 · WhatsApp 문의.">
+<meta name="description" content="서울 강서구 마곡동 모드라인 공식 링크. 두피문신(SMP)·헤드스파 홈페이지, 예약, Instagram DM · 카카오톡 · WhatsApp 문의.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://modelinesmp.github.io/link/">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="모드라인 (MODELINE)">
 <meta property="og:url" content="https://modelinesmp.github.io/link/">
-<meta property="og:title" content="MODELINE | 두피문신 · 헤드스파 안내 및 예약">
-<meta property="og:description" content="홈페이지, 온라인 예약, Instagram DM · 카카오톡 · WhatsApp 문의 바로가기.">
+<meta property="og:title" content="MODELINE | 두피문신 · 헤드스파">
+<meta property="og:description" content="홈페이지, 온라인 예약, DM · 카카오톡 · WhatsApp 문의 바로가기.">
 <meta property="og:image" content="https://modelinesmp.github.io/headspa/images/hero-waterfall.jpg">
 <style>
 :root {
@@ -26,14 +26,14 @@
   --ink: #23211C;
   --ink-muted: #5F5A4F;
   --line: #E3DED4;
-  --shadow: 0 10px 28px rgba(35, 33, 28, 0.06);
+  --shadow: 0 4px 14px rgba(35, 33, 28, 0.05);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
   background: var(--bg);
   color: var(--ink);
   font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  line-height: 1.5;
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
 body {
@@ -42,33 +42,28 @@ body {
 }
 .wrap {
   width: 100%;
-  max-width: 520px;
+  max-width: 440px;
   margin: 0 auto;
-}
-@media (min-width: 680px) {
-  body { padding: 32px 24px 48px; }
-  .wrap { max-width: 720px; }
 }
 
 /* Language Toggle */
 .lang-row {
   display: flex;
   justify-content: flex-end;
-  gap: 5px;
-  margin-bottom: 16px;
+  gap: 4px;
+  margin-bottom: 14px;
 }
 .lang-btn {
   appearance: none;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border-radius: 999px;
   cursor: pointer;
-  min-height: 32px;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  min-height: 30px;
 }
 .lang-btn.active {
   background: var(--ink);
@@ -79,268 +74,115 @@ body {
 /* Header */
 .hero {
   text-align: center;
-  padding: 8px 6px 24px;
+  padding: 4px 4px 20px;
 }
 .logo {
-  width: 68px;
-  height: 68px;
+  width: 56px;
+  height: 56px;
   display: block;
-  margin: 0 auto 12px;
+  margin: 0 auto 10px;
 }
 .brand {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 28px;
+  font-size: 24px;
   letter-spacing: 0.16em;
   color: var(--ink);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 .tagline {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 2px;
-  letter-spacing: -0.01em;
-}
-.tagline-en {
-  font-size: 12.5px;
-  color: var(--taupe-deep);
-  margin-bottom: 12px;
-  letter-spacing: 0.03em;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
 }
 .rsv-pill {
   display: inline-block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--taupe-deep);
   background: var(--surface-soft);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 5px 13px;
+  padding: 4px 11px;
 }
 
-/* Section Heading */
-.sec {
-  margin-bottom: 24px;
+/* Groups */
+.group {
+  margin-bottom: 18px;
 }
-.sec-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 2px 8px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-.sec-head h2 {
-  font-size: 15px;
+.group-label {
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-.sec-head span {
-  font-size: 12px;
-  color: var(--ink-muted);
-}
-
-/* Homepages Grid */
-.site-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-@media (min-width: 560px) {
-  .site-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-}
-.site-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  box-shadow: var(--shadow);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-.site-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(35, 33, 28, 0.10); }
-.site-card:active { transform: translateY(0); }
-.site-thumb {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: var(--surface-soft);
-  overflow: hidden;
-}
-.site-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.site-body {
-  padding: 15px 16px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-.site-title {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.site-desc {
-  font-size: 13px;
-  color: var(--ink-muted);
-  line-height: 1.45;
-  flex: 1;
-}
-.site-btn {
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 11px;
-  background: var(--ink);
-  color: #FFFFFF;
-  font-size: 13.5px;
-  font-weight: 700;
-}
-
-/* Booking Panel */
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 14px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.book-group-label {
-  font-size: 12px;
-  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--taupe-deep);
-  padding: 4px 2px 0;
+  margin: 0 4px 7px;
 }
-.book-btn {
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  width: 100%;
   min-height: 50px;
-  padding: 10px 15px;
-  border-radius: 12px;
-  text-decoration: none;
-  background: #FAF8F4;
+  padding: 0 16px;
+  border-radius: 13px;
+  background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
-  transition: background 0.14s ease, border-color 0.14s ease;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
 }
-.book-btn:hover, .book-btn:active {
-  background: var(--surface-soft);
+.btn:hover, .btn:active {
+  background: #FAF8F4;
   border-color: var(--taupe);
+  transform: translateY(-1px);
 }
-.book-btn.primary {
+.btn.dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+.btn.dark:hover, .btn.dark:active {
+  background: #333029;
+  border-color: #333029;
+}
+.btn.taupe {
   background: var(--taupe);
   border-color: var(--taupe);
   color: #FFFFFF;
 }
-.book-btn.primary:hover, .book-btn.primary:active {
+.btn.taupe:hover, .btn.taupe:active {
   background: var(--taupe-deep);
   border-color: var(--taupe-deep);
 }
-.book-btn .b-main {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.book-btn strong {
+.btn-label {
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.book-btn small {
+.btn-meta {
   font-size: 12px;
-  color: var(--ink-muted);
-}
-.book-btn.primary small {
-  color: rgba(255, 255, 255, 0.88);
-}
-.arrow {
-  font-size: 16px;
   font-weight: 600;
-  flex-shrink: 0;
-}
-
-/* 3 Inquiry Channels */
-.inq-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-@media (min-width: 560px) {
-  .inq-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-}
-.inq-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 58px;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  text-decoration: none;
-  color: var(--ink);
-  box-shadow: var(--shadow);
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-}
-@media (min-width: 560px) {
-  .inq-card {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 4px;
-    padding: 16px;
-  }
-  .inq-card .arrow { display: none; }
-}
-.inq-card:hover, .inq-card:active {
-  transform: translateY(-1px);
-  border-color: var(--taupe);
-  background: #FAF8F4;
-}
-.inq-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.inq-title {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.inq-sub {
-  font-size: 12px;
   color: var(--ink-muted);
+  white-space: nowrap;
+}
+.btn.dark .btn-meta,
+.btn.taupe .btn-meta {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* Footer */
 footer {
-  margin-top: 26px;
+  margin-top: 22px;
   text-align: center;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-muted);
-  line-height: 1.65;
-}
-footer strong {
-  color: var(--ink);
-  font-weight: 600;
+  line-height: 1.6;
 }
 </style>
 </head>
@@ -354,127 +196,72 @@ footer strong {
   </div>
 
   <header class="hero">
-    <img class="logo" src="assets/logo.svg" alt="MODELINE 로고">
+    <img class="logo" src="assets/logo.svg" alt="MODELINE">
     <h1 class="brand">MODELINE</h1>
     <p class="tagline" data-i18n="tagline">오로지 두피만 전문으로 합니다</p>
-    <p class="tagline-en">Dedicated Exclusively to Scalp Care &amp; SMP</p>
-    <div class="rsv-pill" data-i18n="rsv_pill">100% 사전 예약제 · 100% Reservation Only</div>
+    <span class="rsv-pill" data-i18n="rsv_pill">100% 사전 예약제</span>
   </header>
 
-  <section class="sec" aria-label="홈페이지">
-    <div class="sec-head">
-      <h2 data-i18n="s1_title">공식 홈페이지</h2>
-      <span data-i18n="s1_sub">시술 · 프로그램 안내</span>
-    </div>
-    <div class="site-grid">
-      <a class="site-card" href="https://modelinesmp.github.io/" target="_blank" rel="noopener noreferrer">
-        <div class="site-thumb">
-          <img src="assets/smp-cover.jpg" alt="모드라인 두피문신 SMP">
-        </div>
-        <div class="site-body">
-          <div class="site-title" data-i18n="smp_title">두피문신 (SMP)</div>
-          <p class="site-desc" data-i18n="smp_desc">가르마 · 정수리 · M자 헤어라인 · 흉터 커버 1:1 맞춤 디자인과 수강 안내.</p>
-          <div class="site-btn"><span data-i18n="smp_btn">홈페이지 보기</span><span>→</span></div>
-        </div>
+  <section class="group" aria-label="홈페이지">
+    <div class="group-label" data-i18n="g_home">홈페이지</div>
+    <div class="stack">
+      <a class="btn dark" href="https://modelinesmp.github.io/" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label" data-i18n="b_smp_site">두피문신 (SMP) 홈페이지</span>
+        <span class="btn-meta">→</span>
       </a>
-
-      <a class="site-card" href="https://modelinesmp.github.io/headspa/" target="_blank" rel="noopener noreferrer">
-        <div class="site-thumb">
-          <img src="assets/headspa-cover.jpg" alt="모드라인 프라이빗 헤드스파">
-        </div>
-        <div class="site-body">
-          <div class="site-title" data-i18n="hs_title">헤드스파 (Head Spa)</div>
-          <p class="site-desc" data-i18n="hs_desc">두피 진단 후 스케일링 · 마사지 · 워터테라피 · 스팀까지 프라이빗 1:1 관리.</p>
-          <div class="site-btn"><span data-i18n="hs_btn">홈페이지 보기</span><span>→</span></div>
-        </div>
+      <a class="btn dark" href="https://modelinesmp.github.io/headspa/" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label" data-i18n="b_hs_site">헤드스파 홈페이지</span>
+        <span class="btn-meta">→</span>
       </a>
     </div>
   </section>
 
-  <section class="sec" aria-label="예약 링크">
-    <div class="sec-head">
-      <h2 data-i18n="s2_title">온라인 예약</h2>
-      <span data-i18n="s2_sub">네이버 예약 바로가기</span>
-    </div>
-    <div class="panel">
-      <div class="book-group-label" data-i18n="bg_smp">두피문신 (SMP)</div>
-      <a class="book-btn primary" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/7697294?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
-        <div class="b-main">
-          <strong data-i18n="bk_smp_t">두피문신 1:1 상담 · 예약</strong>
-          <small data-i18n="bk_smp_d">네이버 예약 바로 확정 · 시술 진행 시 예약금 차감</small>
-        </div>
-        <span class="arrow">→</span>
+  <section class="group" aria-label="온라인 예약">
+    <div class="group-label" data-i18n="g_book">예약</div>
+    <div class="stack">
+      <a class="btn taupe" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/7697294?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label" data-i18n="b_smp_book">두피문신 (SMP) 예약</span>
+        <span class="btn-meta">Naver →</span>
       </a>
-
-      <div class="book-group-label" data-i18n="bg_hs_kr" style="margin-top:4px;">헤드스파 · 내국인 예약</div>
-      <a class="book-btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/7757375?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
-        <div class="b-main">
-          <strong data-i18n="bk_hs1_t">1인 헤드스파 예약</strong>
-          <small data-i18n="bk_hs1_d">프라이빗 개별룸 · 예약금 20,000원</small>
-        </div>
-        <span class="arrow">→</span>
+      <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/7757375?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label" data-i18n="b_hs1_kr">헤드스파 1인 예약 (내국인)</span>
+        <span class="btn-meta">→</span>
       </a>
-      <a class="book-btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/8340107?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
-        <div class="b-main">
-          <strong data-i18n="bk_hs2_t">2인 헤드스파 예약</strong>
-          <small data-i18n="bk_hs2_d">동시 진행 (각 개별룸) · 1인당 20,000원</small>
-        </div>
-        <span class="arrow">→</span>
+      <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/8340107?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label" data-i18n="b_hs2_kr">헤드스파 2인 예약 (내국인)</span>
+        <span class="btn-meta">→</span>
       </a>
-
-      <div class="book-group-label" data-i18n="bg_hs_en" style="margin-top:4px;">Head Spa · International Guests</div>
-      <a class="book-btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/8324466?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
-        <div class="b-main">
-          <strong>Head Spa · 1 Guest (Foreigners)</strong>
-          <small>Instant confirmation · Deposit KRW 20,000</small>
-        </div>
-        <span class="arrow">→</span>
+      <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/8324466?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label">Head Spa · 1 Guest (Foreigners)</span>
+        <span class="btn-meta">→</span>
       </a>
-      <a class="book-btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/8362978?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
-        <div class="b-main">
-          <strong>Couple Head Spa · 2 Guests (Foreigners)</strong>
-          <small>Separate private rooms · Deposit KRW 40,000</small>
-        </div>
-        <span class="arrow">→</span>
+      <a class="btn" href="https://m.booking.naver.com/booking/13/bizes/1658398/items/8362978?theme=place&amp;lang=ko&amp;area=pll" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label">Head Spa · 2 Guests (Foreigners)</span>
+        <span class="btn-meta">→</span>
       </a>
     </div>
   </section>
 
-  <section class="sec" aria-label="문의 채널">
-    <div class="sec-head">
-      <h2 data-i18n="s3_title">문의하기</h2>
-      <span data-i18n="s3_sub">DM · 카카오톡 · WhatsApp</span>
-    </div>
-    <div class="inq-grid">
-      <a class="inq-card" href="https://www.instagram.com/modeline_Headspa" target="_blank" rel="noopener noreferrer">
-        <div class="inq-info">
-          <div class="inq-title">Instagram DM</div>
-          <div class="inq-sub">@modeline_Headspa</div>
-        </div>
-        <span class="arrow">→</span>
+  <section class="group" aria-label="문의">
+    <div class="group-label" data-i18n="g_inq">문의</div>
+    <div class="stack">
+      <a class="btn" href="https://www.instagram.com/modeline_Headspa" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label">Instagram DM</span>
+        <span class="btn-meta">@modeline_Headspa →</span>
       </a>
-
-      <a class="inq-card" href="https://pf.kakao.com/_dRmtK" target="_blank" rel="noopener noreferrer">
-        <div class="inq-info">
-          <div class="inq-title" data-i18n="inq_kakao_t">카카오톡 채널</div>
-          <div class="inq-sub" data-i18n="inq_kakao_s">가장 빠른 상담</div>
-        </div>
-        <span class="arrow">→</span>
+      <a class="btn" href="https://pf.kakao.com/_dRmtK" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label" data-i18n="b_kakao">카카오톡 채널 문의</span>
+        <span class="btn-meta">Kakao →</span>
       </a>
-
-      <a class="inq-card" href="https://wa.me/message/4ABIJTXKNATXB1" target="_blank" rel="noopener noreferrer">
-        <div class="inq-info">
-          <div class="inq-title">WhatsApp</div>
-          <div class="inq-sub" data-i18n="inq_wa_s">글로벌 · 실시간 문의</div>
-        </div>
-        <span class="arrow">→</span>
+      <a class="btn" href="https://wa.me/message/4ABIJTXKNATXB1" target="_blank" rel="noopener noreferrer">
+        <span class="btn-label">WhatsApp</span>
+        <span class="btn-meta">Global →</span>
       </a>
     </div>
   </section>
 
   <footer>
-    <strong data-i18n="ft_shop">모드라인 두피문신 · 헤드스파</strong><br>
-    <span data-i18n="ft_addr">서울특별시 강서구 마곡중앙6로 65, 지투프라자 501호 (마곡역 · 발산역 도보 6분)</span>
+    <span data-i18n="addr">서울 강서구 마곡중앙6로 65, 지투프라자 501호</span>
   </footer>
 </main>
 
@@ -482,79 +269,59 @@ footer strong {
 const I18N = {
   ko: {
     tagline: "오로지 두피만 전문으로 합니다",
-    rsv_pill: "100% 사전 예약제 · 100% Reservation Only",
-    s1_title: "공식 홈페이지", s1_sub: "시술 · 프로그램 안내",
-    smp_title: "두피문신 (SMP)", smp_desc: "가르마 · 정수리 · M자 헤어라인 · 흉터 커버 1:1 맞춤 디자인과 수강 안내.", smp_btn: "홈페이지 보기",
-    hs_title: "헤드스파 (Head Spa)", hs_desc: "두피 진단 후 스케일링 · 마사지 · 워터테라피 · 스팀까지 프라이빗 1:1 관리.", hs_btn: "홈페이지 보기",
-    s2_title: "온라인 예약", s2_sub: "네이버 예약 바로가기",
-    bg_smp: "두피문신 (SMP)",
-    bk_smp_t: "두피문신 1:1 상담 · 예약", bk_smp_d: "네이버 예약 바로 확정 · 시술 진행 시 예약금 차감",
-    bg_hs_kr: "헤드스파 · 내국인 예약",
-    bk_hs1_t: "1인 헤드스파 예약", bk_hs1_d: "프라이빗 개별룸 · 예약금 20,000원",
-    bk_hs2_t: "2인 헤드스파 예약", bk_hs2_d: "동시 진행 (각 개별룸) · 1인당 20,000원",
-    bg_hs_en: "Head Spa · International Guests",
-    s3_title: "문의하기", s3_sub: "DM · 카카오톡 · WhatsApp",
-    inq_kakao_t: "카카오톡 채널", inq_kakao_s: "가장 빠른 상담",
-    inq_wa_s: "글로벌 · 실시간 문의",
-    ft_shop: "모드라인 두피문신 · 헤드스파",
-    ft_addr: "서울특별시 강서구 마곡중앙6로 65, 지투프라자 501호 (마곡역 · 발산역 도보 6분)"
+    rsv_pill: "100% 사전 예약제",
+    g_home: "홈페이지",
+    b_smp_site: "두피문신 (SMP) 홈페이지",
+    b_hs_site: "헤드스파 홈페이지",
+    g_book: "예약",
+    b_smp_book: "두피문신 (SMP) 예약",
+    b_hs1_kr: "헤드스파 1인 예약 (내국인)",
+    b_hs2_kr: "헤드스파 2인 예약 (내국인)",
+    g_inq: "문의",
+    b_kakao: "카카오톡 채널 문의",
+    addr: "서울 강서구 마곡중앙6로 65, 지투프라자 501호"
   },
   en: {
-    tagline: "Private Scalp Care & SMP Studio in Magok, Seoul",
-    rsv_pill: "100% Reservation Only · Please book in advance",
-    s1_title: "Official Websites", s1_sub: "Services & Programs",
-    smp_title: "SMP (Scalp Micropigmentation)", smp_desc: "Natural 1:1 custom design for parting, crown, hairline, and scar cover-up.", smp_btn: "Open SMP Site",
-    hs_title: "Korean Head Spa", hs_desc: "Scalp check, scaling, massage, water therapy & steam in a private room.", hs_btn: "Open Head Spa Site",
-    s2_title: "Online Booking", s2_sub: "Book on Naver",
-    bg_smp: "SMP (Scalp Micropigmentation)",
-    bk_smp_t: "Book SMP Consultation", bk_smp_d: "Instant confirmation · Deposit deducted on treatment",
-    bg_hs_kr: "Head Spa · Korean Residents",
-    bk_hs1_t: "1 Guest Head Spa (KR)", bk_hs1_d: "Private room · Deposit KRW 20,000",
-    bk_hs2_t: "2 Guests Head Spa (KR)", bk_hs2_d: "Separate private rooms · KRW 20,000 / guest",
-    bg_hs_en: "Head Spa · International Guests",
-    s3_title: "Inquiry", s3_sub: "DM · KakaoTalk · WhatsApp",
-    inq_kakao_t: "KakaoTalk", inq_kakao_s: "Korean Channel",
-    inq_wa_s: "Global · Direct Chat",
-    ft_shop: "Modeline Head Spa & SMP",
-    ft_addr: "501 G2 Plaza, 65 Magokjungang 6-ro, Gangseo-gu, Seoul (6 min from Magok / Balsan Stn)"
+    tagline: "Dedicated Exclusively to Scalp Care & SMP",
+    rsv_pill: "100% Reservation Only",
+    g_home: "Websites",
+    b_smp_site: "SMP Website",
+    b_hs_site: "Head Spa Website",
+    g_book: "Booking",
+    b_smp_book: "Book SMP Consultation",
+    b_hs1_kr: "Head Spa · 1 Guest (KR)",
+    b_hs2_kr: "Head Spa · 2 Guests (KR)",
+    g_inq: "Inquiry",
+    b_kakao: "KakaoTalk Channel",
+    addr: "501 G2 Plaza, 65 Magokjungang 6-ro, Gangseo-gu, Seoul"
   },
   zh: {
-    tagline: "首尔麻谷 1:1 头皮护理与头皮纹发专门店",
-    rsv_pill: "100% 预约制 · 请提前预约",
-    s1_title: "官方网站", s1_sub: "项目与护理介绍",
-    smp_title: "头皮纹发 (SMP)", smp_desc: "发缝、发旋、M字发际线、疤痕遮盖 1:1 定制设计与培训。", smp_btn: "进入 SMP 官网",
-    hs_title: "韩式头疗 (Head Spa)", hs_desc: "头皮检测、深层清洁、按摩、水疗、蒸汽，独立私密空间。", hs_btn: "进入头疗官网",
-    s2_title: "在线预约", s2_sub: "Naver 预约直达",
-    bg_smp: "头皮纹发 (SMP)",
-    bk_smp_t: "SMP 1:1 咨询与预约", bk_smp_d: "即时确认 · 施术时抵扣定金",
-    bg_hs_kr: "韩式头疗 · 韩国本地预约",
-    bk_hs1_t: "1人头疗预约 (韩语)", bk_hs1_d: "独立包间 · 定金 20,000 韩元",
-    bk_hs2_t: "2人头疗预约 (韩语)", bk_hs2_d: "同时进行（各自独立包间）· 每人 20,000 韩元",
-    bg_hs_en: "Head Spa · 外国游客预约",
-    s3_title: "咨询联系", s3_sub: "DM · KakaoTalk · WhatsApp",
-    inq_kakao_t: "KakaoTalk", inq_kakao_s: "韩语官方频道",
-    inq_wa_s: "全球 · 在线咨询",
-    ft_shop: "Modeline Head Spa & SMP",
-    ft_addr: "首尔江西区麻谷中央6路65，G2 Plaza 501室（麻谷站/钵山站步行6分钟）"
+    tagline: "专注头皮护理与头皮纹发",
+    rsv_pill: "100% 事前预约制",
+    g_home: "官方网站",
+    b_smp_site: "头皮纹发 (SMP) 官网",
+    b_hs_site: "韩式头疗 (Head Spa) 官网",
+    g_book: "在线预约",
+    b_smp_book: "SMP 1:1 预约",
+    b_hs1_kr: "1人头疗预约 (韩语)",
+    b_hs2_kr: "2人头疗预约 (韩语)",
+    g_inq: "咨询联系",
+    b_kakao: "KakaoTalk 官方频道",
+    addr: "首尔江西区麻谷中央6路65，G2 Plaza 501室"
   },
   ja: {
-    tagline: "ソウル麻谷 プライベート頭皮ケア＆SMP専門",
-    rsv_pill: "100% 事前予約制 · ご来店前にご予約ください",
-    s1_title: "公式ホームページ", s1_sub: "施術・メニュー案内",
-    smp_title: "頭皮アートメイク (SMP)", smp_desc: "分け目・つむじ・M字ヘアライン・傷跡カバー 1:1オーダーメイド。", smp_btn: "SMPサイトを開く",
-    hs_title: "ヘッドスパ (Head Spa)", hs_desc: "頭皮診断・スケーリング・マッサージ・ウォーターセラピー・スチーム。", hs_btn: "ヘッドスパサイトを開く",
-    s2_title: "オンライン予約", s2_sub: "Naver予約リンク",
-    bg_smp: "頭皮アートメイク (SMP)",
-    bk_smp_t: "SMP 1:1 相談・予約", bk_smp_d: "即時確定 · 施術時に予約金を充当",
-    bg_hs_kr: "ヘッドスパ · 韓国居住者向け",
-    bk_hs1_t: "1名ヘッドスパ予約 (KR)", bk_hs1_d: "完全個室 · 予約金 20,000ウォン",
-    bk_hs2_t: "2名ヘッドスパ予約 (KR)", bk_hs2_d: "同時進行（各個室）· 1名 20,000ウォン",
-    bg_hs_en: "Head Spa · 海外のお客様向け",
-    s3_title: "お問い合わせ", s3_sub: "DM · KakaoTalk · WhatsApp",
-    inq_kakao_t: "KakaoTalk", inq_kakao_s: "韓国語チャネル",
-    inq_wa_s: "グローバル · チャット相談",
-    ft_shop: "Modeline Head Spa & SMP",
-    ft_addr: "ソウル江西区麻谷中央6路65 G2プラザ 501号（麻谷・鉢山駅から徒歩6分）"
+    tagline: "頭皮ケア・SMP専門店",
+    rsv_pill: "100% 事前予約制",
+    g_home: "ホームページ",
+    b_smp_site: "頭皮アートメイク (SMP) サイト",
+    b_hs_site: "ヘッドスパサイト",
+    g_book: "予約",
+    b_smp_book: "SMP 1:1 予約",
+    b_hs1_kr: "ヘッドスパ 1名 (韓国居住者)",
+    b_hs2_kr: "ヘッドスパ 2名 (韓国居住者)",
+    g_inq: "お問い合わせ",
+    b_kakao: "KakaoTalk チャネル",
+    addr: "ソウル江西区麻谷中央6路65 G2プラザ 501号"
   }
 };
 
