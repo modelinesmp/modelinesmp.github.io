@@ -908,6 +908,7 @@ footer {
 .mb-sec { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
 
 /* WeChat Modal */
+html[lang="ko"] .wa-hero-btn { display: none; }
 .wx-backdrop {
   position: fixed;
   inset: 0;
@@ -991,6 +992,7 @@ footer {
         <div class="hero-actions">
           <button class="btn-light" type="button" onclick="switchTab('booking')" data-i18n="hero_cta_book">헤드스파 예약하기</button>
           <a class="btn-ghost" data-consult-link="1" href="https://talk.naver.com/ct/w4gjar?frm=mnmb&amp;frm=nmb_detail#nafullscreen" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_consult">네이버 톡톡 문의</a>
+          <a class="btn-ghost wa-hero-btn" href="https://api.whatsapp.com/message/4ABIJTXKNATXB1?autoload=1&amp;app_absent=0" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
       </div>
       <div class="hero-media">
